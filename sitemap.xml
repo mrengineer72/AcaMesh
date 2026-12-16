@@ -47,6 +47,13 @@
   </url>
 
   <url>
+    <loc>https://acamesh.com/ai.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://acamesh.com/privacy.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>

@@ -20,13 +20,13 @@ const translations = {
     cookiePolicy: "Cookie policy",
     aiEyebrow: "ACAMESH AI",
     aiTitle: "Research questions<br><em>find structure.</em>",
-    aiDescription: "Ask for a clear, source-conscious explanation of a research question, method or finding.",
+    aiDescription: "Prepare a focused research prompt, then continue in the AI assistant you already use.",
     aiQuestionLabel: "Your question",
     aiQuestionPlaceholder: "e.g. Compare qualitative and quantitative methods in urban research",
     aiContextLabel: "Optional paper context",
     aiContextPlaceholder: "Paste an abstract, DOI or notes when you want the answer grounded in a specific source.",
-    aiSubmit: "Ask AcaMesh →",
-    aiHint: "The assistant will explain uncertainty and avoid inventing citations.",
+    aiSubmit: "Open selected AI →",
+    aiHint: "AcaMesh does not store or send your question. It copies your prompt and opens the selected service.",
     aiEmpty: "Your answer will appear here.",
     aiWorking: "Thinking through the question…",
     aiError: "The assistant is not connected yet. Add the AI function and API key to enable it."
@@ -52,13 +52,13 @@ const translations = {
     cookiePolicy: "Çerez politikası",
     aiEyebrow: "ACAMESH AI",
     aiTitle: "Araştırma soruları<br><em>yapıya kavuşsun.</em>",
-    aiDescription: "Bir araştırma sorusu, yöntem veya bulgu hakkında açık ve kaynak bilincine sahip açıklamalar isteyin.",
+    aiDescription: "Sorunuzu hazırlayın, ardından zaten kullandığınız AI asistanında devam edin.",
     aiQuestionLabel: "Sorunuz",
     aiQuestionPlaceholder: "Örn. Kentsel araştırmalarda nitel ve nicel yöntemleri karşılaştır",
     aiContextLabel: "İsteğe bağlı makale bağlamı",
     aiContextPlaceholder: "Yanıtı belirli bir kaynağa dayandırmak için özet, DOI veya not ekleyin.",
-    aiSubmit: "AcaMesh’e sor →",
-    aiHint: "Asistan belirsizlikleri açıklamaya ve uydurma kaynaklardan kaçınmaya çalışır.",
+    aiSubmit: "Seçilen AI’yi aç →",
+    aiHint: "AcaMesh sorunuzu saklamaz veya göndermez; promptu kopyalar ve seçtiğiniz servisi açar.",
     aiEmpty: "Yanıt burada görünecek.",
     aiWorking: "Soru değerlendiriliyor…",
     aiError: "Asistan henüz bağlanmadı. Etkinleştirmek için AI fonksiyonu ve API anahtarı eklenmeli."
@@ -333,6 +333,16 @@ function textFor(key, language) {
   return translations[language]?.[key] || translations.en[key] || key;
 }
 
+function ensureAiLink() {
+  const nav = document.querySelector(".main-nav:not(.admin-private-nav)");
+  if (!nav || nav.querySelector('a[href="ai.html"]')) return;
+  const link = document.createElement("a");
+  link.href = "ai.html";
+  link.dataset.i18n = "askAi";
+  link.textContent = "Ask AcaMesh";
+  nav.append(link);
+}
+
 function addPreferenceControls() {
   const existing = document.querySelector(".site-preference-tools");
   if (existing) return existing;
@@ -405,6 +415,7 @@ function translatePage(language) {
 
 const theme = getTheme();
 root.dataset.theme = theme;
+ensureAiLink();
 const tools = addPreferenceControls();
 
 tools.querySelector("#languageSelect")?.addEventListener("change", (event) => {

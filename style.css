@@ -2101,6 +2101,22 @@ html[data-theme="dark"] .dark-button:hover {
   line-height: 1.75;
 }
 
+.ai-provider-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.ai-provider-list span {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--slate);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
 .ai-answer[data-state="working"] .ai-answer-body {
   color: var(--accent-dark);
 }
