@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Review — AcaMesh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Aca<span>Mesh</span></a>
+    <nav class="main-nav admin-private-nav">
+      <span>Private admin area</span>
+    </nav>
+    <div class="auth-actions">
+      <a href="login.html" class="login-link">Log in</a>
+      <a href="signup.html" class="join-button">Join free ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">ACAMESH / ADMIN REVIEW</p>
+      <h1>Review research<br><em>submissions.</em></h1>
+      <p class="hero-description">Approve legitimate open-access sources before they appear in the public Research Feed.</p>
+    </section>
+
+    <section class="section admin-section">
+      <div id="adminGate" class="matrix-empty">Checking admin access…</div>
+      <div id="adminPanel" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <p class="section-label">01 / MODERATION QUEUE</p>
+            <h2 id="submissionHeading">Pending <em>sources.</em></h2>
+          </div>
+          <div class="admin-toolbar-actions">
+            <label for="submissionStatusFilter">Show</label>
+            <select id="submissionStatusFilter">
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="all">All submissions</option>
+            </select>
+            <button id="refreshSubmissions" type="button" class="text-button">Refresh queue ↻</button>
+          </div>
+        </div>
+        <div id="submissionList" class="admin-submission-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+  <script type="module" src="site-auth.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create workspace — AcaMesh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page workspace-create-page">
+  <main class="auth-card">
+    <a href="index.html" class="logo">Aca<span>Mesh</span></a>
+    <p class="eyebrow">NEW WORKSPACE</p>
+    <h1>Give your research<br><em>a clear home.</em></h1>
+    <form id="workspaceForm">
+      <label for="workspaceName">Workspace name</label>
+      <input id="workspaceName" type="text" placeholder="Climate and city life" required>
+      <label for="workspaceQuestion">Research question</label>
+      <textarea id="workspaceQuestion" placeholder="What do you want to understand?" required></textarea>
+      <label for="workspaceVisibility">Visibility</label>
+      <select id="workspaceVisibility" required>
+        <option value="private">Private</option>
+        <option value="shared">Shared with invited collaborators</option>
+      </select>
+      <button class="primary-button" type="submit">Create workspace →</button>
+      <p id="workspaceStatus" class="auth-status" aria-live="polite" hidden></p>
+    </form>
+    <p class="auth-footer"><a href="workspaces.html">Back to Workspaces</a></p>
+  </main>
+  <script type="module" src="workspace-create.js"></script>
+</body>
+</html>

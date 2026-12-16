@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Workspaces — AcaMesh</title>
+
+  <meta
+    name="description"
+    content="Create focused research workspaces for sources, notes and academic collaboration with AcaMesh."
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      Aca<span>Mesh</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html#explore">Explore</a>
+      <a href="research-feed.html">Research Feed</a>
+      <a href="library.html">Library</a>
+      <a href="literature-matrix.html">Literature Matrix</a>
+      <a href="collaborators.html">Collaborators</a>
+      <a class="active" href="workspaces.html">Workspaces</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="auth-actions">
+      <a href="login.html" class="login-link">Log in</a>
+      <a href="signup.html" class="join-button">Join free ↗</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <p class="eyebrow">ACAMESH / WORKSPACES</p>
+
+      <h1>
+        Turn ideas into<br>
+        <em>shared work.</em>
+      </h1>
+
+      <p class="hero-description">
+        Create focused research spaces for sources, notes,
+        questions and collaborators.
+      </p>
+    </section>
+
+    <section class="section workspace-intro">
+      <p class="section-label">01 / YOUR RESEARCH SPACE</p>
+
+      <div class="split-layout">
+        <h2>
+          Everything connected<br>
+          <em>to the question.</em>
+        </h2>
+
+        <div>
+          <p class="large-text">
+            A workspace gives your research project a clear home.
+            Keep sources, notes, conversations and next steps together.
+          </p>
+
+          <p class="body-text">
+            Work privately, invite collaborators when ready and
+            maintain the context behind every decision.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workspace-features">
+      <p class="section-label">02 / WORKSPACE FEATURES</p>
+
+      <div class="workspace-feature-grid">
+
+        <article id="source-collections" class="workspace-feature-card">
+          <span class="card-index">01</span>
+          <h3>Source collections</h3>
+          <p>
+            Organise papers, DOI records, preprints and
+            legitimate open-access links.
+          </p>
+        </article>
+
+        <article id="shared-research" class="workspace-feature-card">
+          <span class="card-index">02</span>
+          <h3>Shared notes</h3>
+          <p>
+            Keep discussion, observations and research notes
+            close to the sources they describe.
+          </p>
+        </article>
+
+        <article id="clear-progress" class="workspace-feature-card">
+          <span class="card-index">03</span>
+          <h3>Project members</h3>
+          <p>
+            Invite students, researchers and advisors to
+            contribute to a focused project.
+          </p>
+        </article>
+
+        <article class="workspace-feature-card">
+          <span class="card-index">04</span>
+          <h3>Research milestones</h3>
+          <p>
+            Turn broad ideas into visible tasks,
+            decisions and next steps.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section workspace-tools-section">
+      <p class="section-label">03 / RESEARCH TOOLS</p>
+
+      <div class="workspace-tools-grid">
+        <article class="workspace-tool" id="doi-tool">
+          <p class="section-label">SOURCE COLLECTIONS</p>
+          <h2>Find a paper by <em>DOI.</em></h2>
+          <p>Look up a DOI record and add the source to your Library.</p>
+          <form id="doiForm" class="workspace-tool-form">
+            <label for="doiInput">DOI number</label>
+            <input id="doiInput" type="text" placeholder="10.1038/s41586-020-2649-2" required>
+            <button class="primary-button" type="submit">Search DOI →</button>
+          </form>
+          <div id="doiResult" class="tool-result" aria-live="polite"></div>
+        </article>
+
+        <article class="workspace-tool" id="collaboration-tool">
+          <p class="section-label">SHARED RESEARCH</p>
+          <h2>Invite a <em>collaborator.</em></h2>
+          <p>Keep project members and research context together.</p>
+          <form id="inviteForm" class="workspace-tool-form">
+            <label for="inviteEmail">Collaborator email</label>
+            <input id="inviteEmail" type="email" placeholder="researcher@university.edu" required>
+            <button class="primary-button" type="submit">Add collaborator →</button>
+          </form>
+          <div id="collaboratorList" class="tool-list"></div>
+        </article>
+
+        <article class="workspace-tool" id="progress-tool">
+          <p class="section-label">CLEAR PROGRESS</p>
+          <h2>Move the project <em>forward.</em></h2>
+          <p>Turn research questions into visible next steps.</p>
+          <form id="taskForm" class="workspace-tool-form">
+            <label for="taskInput">New task</label>
+            <input id="taskInput" type="text" placeholder="Review the methods section" required>
+            <button class="primary-button" type="submit">Add task →</button>
+          </form>
+          <div id="taskList" class="tool-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workspace-preview-section">
+      <p class="section-label">04 / YOUR WORKSPACES</p>
+      <div class="workspace-list-header">
+        <h2>Your research<br><em>spaces.</em></h2>
+        <a href="workspace-create.html" class="workspace-button">Create workspace</a>
+      </div>
+      <div id="workspaceList" class="workspace-list"></div>
+      <p id="workspaceEmpty" class="large-text" hidden>You have not created a workspace yet.</p>
+    </section>
+
+    <section class="join-section">
+      <p class="section-label">05 / START BUILDING</p>
+
+      <h2>
+        Give your research<br>
+        <em>a connected home.</em>
+      </h2>
+
+      <p>
+        Create your own workspace and start your first project.
+      </p>
+
+      <a href="workspace-create.html" class="primary-button light-button">
+        Create a workspace ↗
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html" class="logo">
+      Aca<span>Mesh</span>
+    </a>
+
+    <p>A network for academic ideas.</p>
+
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookies</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="terms.html">Terms</a>
+    </div>
+
+    <small>© 2026 AcaMesh</small>
+  </footer>
+<div id="cookieBanner" class="cookie-banner">
+  <div>
+    <strong>Privacy and cookies</strong>
+    <p>
+      AcaMesh uses essential cookies for security and website functionality.
+      Optional technologies will only be used with your choice.
+    </p>
+  </div>
+
+  <div class="cookie-actions">
+    <a href="cookie-policy.html">Cookie policy</a>
+    <button id="rejectCookies">Reject optional</button>
+    <button id="acceptCookies">Accept</button>
+  </div>
+</div>
+
+<script src="cookie-consent.js"></script>
+  <script type="module" src="workspace-tools.js"></script>
+  <script type="module" src="workspace-list.js"></script>
+  <script type="module" src="site-auth.js?v=5"></script>
+
+</body>
+</html>

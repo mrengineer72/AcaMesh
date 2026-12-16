@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — AcaMesh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+  <main class="auth-card">
+    <a href="index.html" class="logo">
+      Aca<span>Mesh</span>
+    </a>
+
+    <p class="eyebrow">WELCOME BACK</p>
+
+    <h1>Continue your<br><em>research.</em></h1>
+
+    <form id="authForm">
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@university.edu" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Your password" required>
+
+      <button type="submit" class="primary-button">
+        Log in →
+      </button>
+
+      <p id="authStatus" class="auth-status" aria-live="polite" hidden></p>
+    </form>
+
+    <p class="auth-footer">
+      New to AcaMesh?
+      <a href="signup.html">Create an account</a>
+    </p>
+  </main>
+
+  <script type="module" src="auth.js"></script>
+
+</body>
+</html>

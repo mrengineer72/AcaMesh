@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research entry — AcaMesh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Aca<span>Mesh</span></a>
+    <nav class="main-nav">
+      <a href="index.html#explore">Explore</a>
+      <a class="active" href="research-feed.html">Research Feed</a>
+      <a href="library.html">Library</a>
+      <a href="literature-matrix.html">Literature Matrix</a>
+      <a href="workspaces.html">Workspaces</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="auth-actions">
+      <a href="login.html" class="login-link">Log in</a>
+      <a href="signup.html" class="join-button">Join free ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">ACAMESH / RESEARCH ENTRY</p>
+      <h1 id="entryTitle">Research entry</h1>
+      <p id="entrySummary" class="hero-description"></p>
+    </section>
+
+    <section class="section entry-section">
+      <div class="entry-layout">
+        <div>
+          <p id="entryType" class="section-label"></p>
+          <h2>Follow the <em>source trail.</em></h2>
+          <p id="entryDescription" class="large-text"></p>
+          <div id="entryTrail" class="source-trail"></div>
+        </div>
+        <div class="entry-actions">
+          <button id="saveEntry" class="primary-button" type="button">Save to library →</button>
+          <a href="library.html" class="arrow-link">Open library →</a>
+          <p id="entryStatus" class="form-success" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="research-entry.js"></script>
+  <script type="module" src="site-auth.js?v=5"></script>
+</body>
+</html>

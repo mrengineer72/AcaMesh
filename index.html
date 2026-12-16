@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AcaMesh — Academic Research Network</title>
+
+  <meta
+    name="description"
+    content="AcaMesh connects researchers, students, sources and ideas in one academic network."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="#home" class="logo">Aca<span>Mesh</span></a>
+
+    <nav class="main-nav">
+      <a href="#explore">Explore</a>
+      <a href="research-feed.html">Research Feed</a>
+      <a href="library.html">Library</a>
+      <a href="literature-matrix.html">Literature Matrix</a>
+      <a href="collaborators.html">Collaborators</a>
+      <a href="workspaces.html">Workspaces</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="auth-actions">
+      <a id="welcomeUser" href="membership.html" class="welcome-user" hidden></a>
+      <a id="loginLink" href="login.html" class="login-link">Log in</a>
+      <a id="joinLink" href="signup.html" class="join-button">Join free ↗</a>
+      <button id="signOutButton" class="sign-out-button" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">ACADEMIC RESEARCH NETWORK</p>
+
+        <h1>
+          Research finds<br>
+          its <em>connections.</em>
+        </h1>
+
+        <p class="hero-description">
+          AcaMesh brings researchers, students, sources and ideas
+          together in one focused academic space.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#explore" class="primary-button">
+            Explore AcaMesh <span>↓</span>
+          </a>
+
+          <a href="#workspaces" class="text-link">
+            How it works <span>↘</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="active-dot"></span>
+          <span>Open research network</span>
+          <span>·</span>
+          <span>Built for meaningful work</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div id="threeScene"></div>
+
+        <div class="floating-card source-card">
+          <small>RESEARCH SOURCE</small>
+          <strong>Urban research<br>collection</strong>
+        </div>
+
+        <div class="floating-card person-card">
+          <small>COLLABORATION</small>
+          <strong>Research<br>community</strong>
+        </div>
+
+        <div class="floating-card question-card">
+          <small>OPEN QUESTION</small>
+          <strong>How can cities<br>adapt better?</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <p class="section-label">01 / EXPLORE</p>
+
+      <div class="split-layout">
+        <h2>
+          Every source<br>
+          <em>opens a path.</em>
+        </h2>
+
+        <div>
+          <p class="large-text">
+            A research paper, a question or a new collaborator
+            can become the next meaningful connection in your work.
+          </p>
+
+          <a href="research-feed.html" class="arrow-link">
+            Explore the research feed →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workspaces">
+      <p class="section-label">02 / WORKSPACES</p>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span>01</span>
+          <h3>Source collections</h3>
+          <p>Organise papers, DOI records, notes and legitimate open-access links.</p>
+        </article>
+
+        <article class="feature-card">
+          <span>02</span>
+          <h3>Shared research</h3>
+          <p>Invite collaborators and keep every project connected to its context.</p>
+        </article>
+
+        <article class="feature-card">
+          <span>03</span>
+          <h3>Clear progress</h3>
+          <p>Turn broad ideas into visible questions, decisions and next steps.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <p class="section-label">03 / ABOUT ACAMESH</p>
+
+      <div class="split-layout">
+        <h2>
+          Calm tools for<br>
+          <em>serious research.</em>
+        </h2>
+
+        <div>
+          <p class="large-text">
+            AcaMesh is designed for students, researchers and academic
+            communities who want a clearer way to discover and build together.
+          </p>
+
+          <a href="about.html" class="arrow-link">
+            Learn more about AcaMesh →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="join-section">
+      <p class="section-label">04 / JOIN ACAMESH</p>
+
+      <h2>
+        Your next research<br>
+        <em>connection starts here.</em>
+      </h2>
+
+      <p>
+        Build collections, meet collaborators and organise
+        your research in one focused network.
+      </p>
+
+      <a href="signup.html" class="primary-button dark-button">
+        Create your free account ↗
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="#home" class="logo">Aca<span>Mesh</span></a>
+
+    <p>A network for academic ideas.</p>
+
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookies</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="terms.html">Terms</a>
+    </div>
+
+    <small>© 2026 AcaMesh</small>
+  </footer>
+
+  <script type="module" src="three-network.js"></script>
+  <script type="module" src="site-auth.js?v=5"></script>
+<div id="cookieBanner" class="cookie-banner">
+  <div>
+    <strong>Privacy and cookies</strong>
+    <p>
+      AcaMesh uses essential cookies for security and website functionality.
+      Optional technologies will only be used with your choice.
+    </p>
+  </div>
+
+  <div class="cookie-actions">
+    <a href="cookie-policy.html">Cookie policy</a>
+    <button id="rejectCookies">Reject optional</button>
+    <button id="acceptCookies">Accept</button>
+  </div>
+</div>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

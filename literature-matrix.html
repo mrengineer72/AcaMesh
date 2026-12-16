@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Literature Matrix — AcaMesh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Aca<span>Mesh</span></a>
+    <nav class="main-nav">
+      <a href="index.html#explore">Explore</a>
+      <a href="research-feed.html">Research Feed</a>
+      <a href="library.html">Library</a>
+      <a class="active" href="literature-matrix.html">Literature Matrix</a>
+      <a href="workspaces.html">Workspaces</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="auth-actions">
+      <a href="login.html" class="login-link">Log in</a>
+      <a href="signup.html" class="join-button">Join free ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">ACAMESH / LITERATURE MATRIX</p>
+      <h1>Compare your<br><em>literature.</em></h1>
+      <p class="hero-description">Track reading progress and place the most important details of every saved source side by side.</p>
+    </section>
+
+    <section class="section matrix-section">
+      <div class="library-header">
+        <div>
+          <p class="section-label">01 / RESEARCH TABLE</p>
+          <h2>One clear view of<br><em>your sources.</em></h2>
+        </div>
+        <a href="workspaces.html#doi-tool" class="primary-button">Add a DOI →</a>
+      </div>
+      <p class="matrix-help">Use the status to organise your reading. Add a question, method and key finding for each article so you can compare them without losing context. Citation previews use the author, year and DOI metadata available in your saved record.</p>
+      <div class="matrix-controls">
+        <div class="matrix-control-group">
+          <label for="citationStyle">Citation style</label>
+          <select id="citationStyle">
+            <option>APA 7</option>
+            <option>MLA 9</option>
+            <option>Chicago 17</option>
+            <option>Harvard</option>
+            <option>Vancouver</option>
+            <option>IEEE</option>
+            <option>AMA</option>
+            <option>ACS</option>
+            <option>Nature</option>
+            <option>Turabian</option>
+            <option>ISO 690</option>
+            <option>OSCOLA</option>
+          </select>
+        </div>
+        <div class="matrix-actions">
+          <button id="saveMatrix" type="button" class="primary-button">Save matrix</button>
+          <button id="exportBackup" type="button" class="text-button">Download backup</button>
+          <label class="backup-upload">
+            Load backup
+            <input id="importBackup" type="file" accept="application/json,.json">
+          </label>
+        </div>
+        <p id="matrixSaveStatus" class="matrix-save-status" role="status"></p>
+      </div>
+
+      <div id="matrixStatusSummary" class="matrix-status-summary" aria-label="Reading progress"></div>
+      <div id="matrixEmpty" class="matrix-empty" hidden>
+        <p class="large-text">Your matrix is empty. Save an article to your <a href="library.html">Library</a>, then return here to compare it.</p>
+      </div>
+      <div id="matrixTableWrap" class="matrix-table-wrap" hidden>
+        <table class="literature-matrix">
+          <thead>
+            <tr>
+              <th>Article</th>
+              <th>Status</th>
+              <th>Research question</th>
+              <th>Method</th>
+              <th>Key findings</th>
+              <th>Notes</th>
+              <th>Citation</th>
+              <th aria-label="Actions"></th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="literature-matrix.js"></script>
+  <script type="module" src="site-auth.js?v=5"></script>
+</body>
+</html>

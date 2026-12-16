@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /private/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://acamesh.com/sitemap.xml

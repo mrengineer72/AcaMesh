@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Collaborators — AcaMesh</title>
+
+  <meta
+    name="description"
+    content="Discover academic collaborators and research communities on AcaMesh."
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      Aca<span>Mesh</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html#explore">Explore</a>
+      <a href="research-feed.html">Research Feed</a>
+      <a href="library.html">Library</a>
+      <a href="literature-matrix.html">Literature Matrix</a>
+      <a class="active" href="collaborators.html">Collaborators</a>
+      <a href="index.html#workspaces">Workspaces</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="auth-actions">
+      <a href="login.html" class="login-link">Log in</a>
+      <a href="signup.html" class="join-button">Join free ↗</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <p class="eyebrow">ACAMESH / COLLABORATORS</p>
+
+      <h1>
+        Find people<br>
+        <em>around your question.</em>
+      </h1>
+
+      <p class="hero-description">
+        Discover researchers, students and academic communities
+        working around related questions.
+      </p>
+    </section>
+
+    <section class="section collaborator-intro">
+      <p class="section-label">01 / ACADEMIC CONNECTIONS</p>
+
+      <div class="split-layout">
+        <h2>
+          Meaningful work<br>
+          <em>starts with people.</em>
+        </h2>
+
+        <div>
+          <p class="large-text">
+            AcaMesh helps you discover collaborators by research
+            interest, discipline and shared questions.
+          </p>
+
+          <p class="body-text">
+            Profiles are designed around research interests and
+            contributions rather than popularity or follower counts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="invite" class="section invite-section">
+      <p class="section-label">02 / INVITE TO YOUR WORKSPACE</p>
+      <div class="split-layout">
+        <h2>Build the team<br><em>around the question.</em></h2>
+        <div>
+          <p class="large-text">Choose one of your workspaces, enter an institutional email and send a secure invitation link.</p>
+          <form id="inviteForm" class="workspace-tool-form invite-form">
+            <label for="inviteWorkspace">Workspace</label>
+            <select id="inviteWorkspace" required>
+              <option value="">Select a workspace</option>
+            </select>
+            <label for="inviteEmail">Institutional email</label>
+            <input id="inviteEmail" type="email" placeholder="researcher@university.edu" required>
+            <button class="primary-button" type="submit">Create invitation →</button>
+            <p id="inviteStatus" class="auth-status" aria-live="polite" hidden></p>
+            <a id="inviteLink" class="arrow-link" href="#" hidden>Open invitation link →</a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collaborator-section">
+      <p class="section-label">03 / YOUR COLLABORATORS</p>
+      <div id="collaboratorDirectory" class="people-list"></div>
+      <p id="collaboratorEmpty" class="large-text">No collaborators have been invited yet. Use the invitation form above to add a colleague.</p>
+    </section>
+
+    <section class="join-section">
+      <p class="section-label">04 / BUILD TOGETHER</p>
+
+      <h2>
+        Your next collaborator<br>
+        <em>may be one question away.</em>
+      </h2>
+
+      <p>
+        Create a workspace, invite the right people and start
+        building meaningful academic connections.
+      </p>
+
+      <a href="workspace-create.html" class="primary-button light-button">
+        Create your profile ↗
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html" class="logo">
+      Aca<span>Mesh</span>
+    </a>
+
+    <p>A network for academic ideas.</p>
+
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookie-policy.html">Cookies</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="terms.html">Terms</a>
+    </div>
+
+    <small>© 2026 AcaMesh</small>
+  </footer>
+<div id="cookieBanner" class="cookie-banner">
+  <div>
+    <strong>Privacy and cookies</strong>
+    <p>
+      AcaMesh uses essential cookies for security and website functionality.
+      Optional technologies will only be used with your choice.
+    </p>
+  </div>
+
+  <div class="cookie-actions">
+    <a href="cookie-policy.html">Cookie policy</a>
+    <button id="rejectCookies">Reject optional</button>
+    <button id="acceptCookies">Accept</button>
+  </div>
+</div>
+
+<script src="cookie-consent.js"></script>
+  <script type="module" src="collaborators.js"></script>
+<script type="module" src="site-auth.js?v=5"></script>
+
+</body>
+</html>

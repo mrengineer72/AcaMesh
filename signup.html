@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join AcaMesh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page signup-page">
+
+  <main class="auth-card">
+    <a href="index.html" class="logo">
+      Aca<span>Mesh</span>
+    </a>
+
+    <p class="eyebrow">JOIN ACAMESH</p>
+
+    <h1>Build your<br><em>research network.</em></h1>
+
+    <form id="authForm">
+      <label for="name">Full name</label>
+      <input id="name" type="text" placeholder="Your name" required>
+
+      <label for="email">University email</label>
+      <input id="email" type="email" placeholder="you@university.edu" required>
+
+      <label for="password">Create password</label>
+      <input id="password" type="password" placeholder="At least 8 characters" required>
+
+      <label for="gender">Gender</label>
+      <select id="gender" required>
+        <option value="">Select</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="maritalStatus">Marital status</label>
+      <select id="maritalStatus" required>
+        <option value="">Select</option>
+        <option value="married">Married</option>
+        <option value="single">Single</option>
+      </select>
+
+      <button type="submit" class="primary-button">
+        Create free account →
+      </button>
+
+      <p id="authStatus" class="auth-status" aria-live="polite" hidden></p>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account?
+      <a href="login.html">Log in</a>
+    </p>
+  </main>
+
+  <script type="module" src="auth.js"></script>
+
+</body>
+</html>

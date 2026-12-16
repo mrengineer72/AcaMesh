@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library — AcaMesh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Aca<span>Mesh</span></a>
+    <nav class="main-nav">
+      <a href="index.html#explore">Explore</a>
+      <a href="research-feed.html">Research Feed</a>
+      <a class="active" href="library.html">Library</a>
+      <a href="literature-matrix.html">Literature Matrix</a>
+      <a href="workspaces.html">Workspaces</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="auth-actions">
+      <a href="login.html" class="login-link">Log in</a>
+      <a href="signup.html" class="join-button">Join free ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">ACAMESH / LIBRARY</p>
+      <h1>Your research<br><em>library.</em></h1>
+      <p class="hero-description">Keep useful sources, research notes and open questions together.</p>
+    </section>
+
+    <section class="section library-section">
+      <div class="library-header">
+        <div>
+          <p class="section-label">01 / SAVED ENTRIES</p>
+          <h2>Sources worth <em>returning to.</em></h2>
+        </div>
+        <div class="library-header-actions">
+          <a href="literature-matrix.html" class="primary-button">Literature Matrix →</a>
+          <a href="research-feed.html" class="text-link">Explore research ↗</a>
+        </div>
+      </div>
+      <div id="libraryGrid" class="research-grid"></div>
+      <p id="emptyLibrary" class="large-text" hidden>Your library is empty. Search a DOI from <a href="workspaces.html#doi-tool">Source collections</a> or save an entry from the Research Feed.</p>
+    </section>
+  </main>
+
+  <script type="module" src="library.js"></script>
+  <script type="module" src="site-auth.js?v=5"></script>
+</body>
+</html>
