@@ -1075,6 +1075,69 @@ textarea {
   padding-bottom: 120px;
 }
 
+.donation-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 1.1fr);
+  gap: clamp(40px, 8vw, 120px);
+  align-items: end;
+  margin-top: 110px;
+  padding-top: 70px;
+  border-top: 1px solid var(--line);
+}
+
+.donation-panel h2 {
+  margin: 20px 0 28px;
+  font-size: clamp(42px, 5vw, 70px);
+  letter-spacing: -4px;
+}
+
+.donation-panel h2 em {
+  color: var(--accent-dark);
+  font-family: var(--serif);
+  font-weight: normal;
+  font-style: italic;
+}
+
+.donation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.donation-card {
+  min-height: 170px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--navy);
+  background: rgba(248, 252, 253, .72);
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.donation-card:hover {
+  border-color: var(--accent-dark);
+  background: var(--white);
+  box-shadow: 0 15px 32px rgba(32, 52, 69, .08);
+  transform: translateY(-4px);
+}
+
+.donation-card span,
+.donation-card small {
+  display: block;
+  color: var(--accent-dark);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.donation-card strong {
+  display: block;
+  min-height: 54px;
+  margin: 28px 0 18px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
 .entry-layout,
 .library-header {
   display: grid;
@@ -1894,6 +1957,15 @@ textarea {
   }
 
   .support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-panel {
+    grid-template-columns: 1fr;
+    margin-top: 75px;
+  }
+
+  .donation-grid {
     grid-template-columns: 1fr;
   }
 
