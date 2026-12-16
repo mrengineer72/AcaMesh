@@ -2,6 +2,8 @@ const libraryGrid = document.querySelector("#libraryGrid");
 const emptyLibrary = document.querySelector("#emptyLibrary");
 const libraryKey = "acamesh-library";
 const matrixKey = "acamesh-literature-matrix";
+const i18n = window.AcaMeshI18n;
+const text = (key, fallback) => i18n?.t(key, fallback) || fallback;
 
 const readJson = (key, fallback) => {
   try {
@@ -30,14 +32,17 @@ function renderLibrary() {
   savedItems.forEach((item) => {
     const card = document.createElement("article");
     card.className = "research-card";
-    const status = matrix[item.id]?.status || "To read";
+    const statusValue = matrix[item.id]?.status || "To read";
+    const statusKeys = { "To read": ["toRead", "To read"], Reading: ["reading", "Reading"], Completed: ["completed", "Completed"] };
+    const [statusKey, statusFallback] = statusKeys[statusValue] || ["toRead", "To read"];
+    const status = text(statusKey, statusFallback);
     card.innerHTML = `
-      <small>${escapeHtml(item.type || "SAVED SOURCE")}</small>
+      <small>${escapeHtml(item.type || text("savedSource", "SAVED SOURCE"))}</small>
       <h3>${escapeHtml(item.title)}</h3>
-      <p>${escapeHtml(item.summary || "Saved source")}</p>
+      <p>${escapeHtml(item.summary || text("savedSource", "Saved source"))}</p>
       <span class="library-status">${escapeHtml(status)}</span>
-      <a href="research-entry.html?item=${encodeURIComponent(item.id)}">Open entry →</a>
-      <button type="button" class="delete-library-item" data-library-id="${escapeHtml(item.id)}">Remove from library</button>
+      <a href="research-entry.html?item=${encodeURIComponent(item.id)}">${escapeHtml(text("openEntry", "Open entry →"))}</a>
+      <button type="button" class="delete-library-item" data-library-id="${escapeHtml(item.id)}">${escapeHtml(text("removeFromLibrary", "Remove from library"))}</button>
     `;
     libraryGrid.appendChild(card);
   });
@@ -56,3 +61,4 @@ function renderLibrary() {
 }
 
 renderLibrary();
+window.addEventListener("acamesh:languagechange", renderLibrary);

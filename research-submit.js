@@ -2,12 +2,14 @@ import { supabase } from "./supabase-client.js";
 
 const form = document.querySelector("#researchSubmissionForm");
 const status = document.querySelector("#submissionStatus");
+const i18n = window.AcaMeshI18n;
+const text = (key, fallback) => i18n?.t(key, fallback) || fallback;
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const { data: sessionData } = await supabase.auth.getSession();
   if (!sessionData.session?.user) {
-    status.textContent = "Please log in before sending a source for review.";
+    status.textContent = text("loginRequired", "Please log in before sending a source for review.");
     status.classList.add("is-error");
     return;
   }
@@ -21,7 +23,7 @@ form?.addEventListener("submit", async (event) => {
     abstract: String(formData.get("abstract") || "").trim() || null
   };
 
-  status.textContent = "Sending for review…";
+  status.textContent = text("sendingReview", "Sending for review…");
   status.classList.remove("is-error");
   const { data, error } = await supabase.from("research_submissions").insert(payload).select("id").single();
   if (error) {
@@ -31,5 +33,5 @@ form?.addEventListener("submit", async (event) => {
   }
 
   form.reset();
-  status.textContent = "Your source was sent for admin review.";
+  status.textContent = text("sourceSent", "Your source was sent for admin review.");
 });

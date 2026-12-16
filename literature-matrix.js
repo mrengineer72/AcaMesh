@@ -12,6 +12,29 @@ const saveMatrixButton = document.querySelector("#saveMatrix");
 const exportBackupButton = document.querySelector("#exportBackup");
 const importBackupInput = document.querySelector("#importBackup");
 const matrixSaveStatus = document.querySelector("#matrixSaveStatus");
+const i18n = window.AcaMeshI18n;
+const text = (key, fallback) => i18n?.t(key, fallback) || fallback;
+const statusLabels = {
+  "To read": ["toRead", "To read"],
+  Reading: ["reading", "Reading"],
+  Completed: ["completed", "Completed"]
+};
+
+function statusText(status) {
+  const [key, fallback] = statusLabels[status] || statusLabels["To read"];
+  return text(key, fallback);
+}
+
+function fieldPlaceholder(field) {
+  const placeholders = {
+    question: ["addResearchQuestion", "Add a research question"],
+    method: ["addMethod", "Add method"],
+    findings: ["addFindings", "Add findings"],
+    notes: ["addNotes", "Add notes"]
+  };
+  const [key, fallback] = placeholders[field] || ["addNotes", `Add ${field}`];
+  return text(key, fallback);
+}
 
 const readJson = (key, fallback) => {
   try {
@@ -78,13 +101,13 @@ function renderStatusSummary(library, savedMatrix) {
     return `
       <article class="matrix-status-card status-${status.toLowerCase().replaceAll(" ", "-")}">
         <div class="matrix-status-card-heading">
-          <strong>${status}</strong>
-          <span>${count} ${count === 1 ? "source" : "sources"}</span>
+          <strong>${escapeHtml(statusText(status))}</strong>
+          <span>${count} ${count === 1 ? text("source", "source") : text("sources", "sources")}</span>
         </div>
-        <div class="matrix-progress-bar" aria-label="${percentage}% ${status}">
+        <div class="matrix-progress-bar" aria-label="${percentage}% ${escapeHtml(statusText(status))}">
           <span style="width: ${percentage}%"></span>
         </div>
-        <small>${percentage}% of your matrix</small>
+        <small>${percentage}% ${text("ofMatrix", "of your matrix")}</small>
       </article>
     `;
   }).join("");
@@ -119,22 +142,22 @@ function renderMatrix() {
       <tr data-matrix-id="${escapeHtml(item.id)}">
         <td class="matrix-source">
           <strong>${escapeHtml(item.title)}</strong>
-          <span>${escapeHtml(item.summary || item.type || "Saved source")}</span>
-          <a href="research-entry.html?item=${encodeURIComponent(item.id)}">Open entry →</a>
+          <span>${escapeHtml(item.summary || item.type || text("savedSource", "Saved source"))}</span>
+          <a href="research-entry.html?item=${encodeURIComponent(item.id)}">${escapeHtml(text("openEntry", "Open entry →"))}</a>
         </td>
         <td>
-          <select class="matrix-status" data-field="status" aria-label="Reading status for ${escapeHtml(item.title)}">
-            ${statuses.map((option) => `<option ${option === status ? "selected" : ""}>${option}</option>`).join("")}
+          <select class="matrix-status" data-field="status" aria-label="${escapeHtml(text("readingStatusFor", "Reading status for"))} ${escapeHtml(item.title)}">
+            ${statuses.map((option) => `<option value="${escapeHtml(option)}" ${option === status ? "selected" : ""}>${escapeHtml(statusText(option))}</option>`).join("")}
           </select>
         </td>
         ${["question", "method", "findings", "notes"].map((field) => `
-          <td><textarea data-field="${field}" rows="4" placeholder="Add ${field === "question" ? "a research question" : field}">${escapeHtml(row[field] || "")}</textarea></td>
+          <td><textarea data-field="${field}" rows="4" placeholder="${escapeHtml(fieldPlaceholder(field))}">${escapeHtml(row[field] || "")}</textarea></td>
         `).join("")}
         <td class="citation-cell">
           <p>${escapeHtml(citation)}</p>
-          <button type="button" class="text-button copy-citation" data-citation="${escapeHtml(citation)}">Copy citation</button>
+          <button type="button" class="text-button copy-citation" data-citation="${escapeHtml(citation)}">${escapeHtml(text("copyCitation", "Copy citation"))}</button>
         </td>
-        <td><button type="button" class="delete-matrix-row" data-delete-id="${escapeHtml(item.id)}">Remove</button></td>
+        <td><button type="button" class="delete-matrix-row" data-delete-id="${escapeHtml(item.id)}">${escapeHtml(text("remove", "Remove"))}</button></td>
       </tr>
     `;
   }).join("");
@@ -144,7 +167,7 @@ function renderMatrix() {
       const row = control.closest("tr");
       updateRow(row.dataset.matrixId, control.dataset.field, control.value);
       if (control.dataset.field === "status") renderMatrix();
-      showSaveStatus("Changes saved in this browser.");
+      showSaveStatus(text("changesSaved", "Changes saved in this browser."));
     });
   });
 
@@ -156,9 +179,9 @@ function renderMatrix() {
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.citation);
-        button.textContent = "Copied ✓";
+        button.textContent = text("copied", "Copied ✓");
       } catch {
-        showSaveStatus("Copy failed. Select the citation text manually.", true);
+        showSaveStatus(text("copyFailed", "Copy failed. Select the citation text manually."), true);
       }
     });
   });
@@ -172,7 +195,7 @@ function renderMatrix() {
       localStorage.setItem(libraryKey, JSON.stringify(library));
       writeMatrix(matrix);
       renderMatrix();
-      showSaveStatus("Source removed from the matrix.");
+      showSaveStatus(text("sourceRemoved", "Source removed from the matrix."));
     });
   });
 }
@@ -180,13 +203,13 @@ function renderMatrix() {
 citationStyle?.addEventListener("change", () => {
   localStorage.setItem(citationStyleKey, citationStyle.value);
   renderMatrix();
-  showSaveStatus(`${citationStyle.value} citations selected.`);
+  showSaveStatus(`${citationStyle.value} ${text("citationsSelected", "citations selected.")}`);
 });
 
 saveMatrixButton?.addEventListener("click", () => {
   writeMatrix(readJson(matrixKey, {}));
   localStorage.setItem(citationStyleKey, citationStyle?.value || "APA 7");
-  showSaveStatus("Literature Matrix saved.");
+  showSaveStatus(text("matrixSaved", "Literature Matrix saved."));
 });
 
 exportBackupButton?.addEventListener("click", () => {
@@ -205,7 +228,7 @@ exportBackupButton?.addEventListener("click", () => {
   link.download = `acamesh-backup-${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   URL.revokeObjectURL(url);
-  showSaveStatus("Backup downloaded.");
+  showSaveStatus(text("backupDownloaded", "Backup downloaded."));
 });
 
 importBackupInput?.addEventListener("change", () => {
@@ -216,15 +239,15 @@ importBackupInput?.addEventListener("change", () => {
     try {
       const backup = JSON.parse(reader.result);
       if (!Array.isArray(backup.library) || !backup.matrix || typeof backup.matrix !== "object") {
-        throw new Error("Invalid backup format.");
+        throw new Error(text("invalidBackup", "Invalid backup format."));
       }
       localStorage.setItem(libraryKey, JSON.stringify(backup.library));
       writeMatrix(backup.matrix);
       localStorage.setItem(citationStyleKey, backup.citationStyle || "APA 7");
       renderMatrix();
-      showSaveStatus("Backup restored successfully.");
+      showSaveStatus(text("backupRestored", "Backup restored successfully."));
     } catch {
-      showSaveStatus("This file is not a valid AcaMesh backup.", true);
+      showSaveStatus(text("invalidBackup", "This file is not a valid AcaMesh backup."), true);
     } finally {
       importBackupInput.value = "";
     }
@@ -233,3 +256,4 @@ importBackupInput?.addEventListener("change", () => {
 });
 
 renderMatrix();
+window.addEventListener("acamesh:languagechange", renderMatrix);

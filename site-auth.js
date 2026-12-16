@@ -3,11 +3,13 @@ import { supabase } from "./supabase-client.js";
 const actions = document.querySelector(".auth-actions");
 
 if (actions) {
+  const i18n = window.AcaMeshI18n;
   const loginLink = actions.querySelector("#loginLink, .login-link");
   const joinLink = actions.querySelector("#joinLink, .join-button");
   const welcomeUser = actions.querySelector("#welcomeUser") || document.createElement("a");
   const signOutButton = actions.querySelector("#signOutButton") || document.createElement("button");
   const returnFromProfile = window.location.pathname.endsWith("/admin.html") ? "?return=admin.html" : "";
+  let activeUser = null;
 
   if (returnFromProfile) sessionStorage.setItem("acamesh-return-to", "admin.html");
 
@@ -22,6 +24,7 @@ if (actions) {
   if (!signOutButton.parentElement) actions.append(signOutButton);
 
   function renderAuth(user) {
+    activeUser = user || null;
     const signedIn = Boolean(user);
     welcomeUser.hidden = !signedIn;
     signOutButton.hidden = !signedIn;
@@ -40,7 +43,8 @@ if (actions) {
     if (metadata.gender === "female") {
       title = metadata.marital_status === "married" ? "Mrs. " : "Ms. ";
     }
-    welcomeUser.textContent = `Welcome ${title}${fullName}`;
+    const welcome = i18n?.format("welcome", "Welcome {name}", { name: `${title}${fullName}` }) || `Welcome ${title}${fullName}`;
+    welcomeUser.textContent = welcome;
   }
 
   signOutButton.addEventListener("click", async () => {
@@ -55,4 +59,5 @@ if (actions) {
   supabase.auth.onAuthStateChange((_event, session) => {
     renderAuth(session?.user || null);
   });
+  window.addEventListener("acamesh:languagechange", () => renderAuth(activeUser));
 }

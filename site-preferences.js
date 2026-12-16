@@ -298,6 +298,165 @@ const translations = {
   }
 };
 
+const runtimeTranslations = {
+  en: {
+    preparing: "Preparing…",
+    aiOpenedCopied: "{provider} opened. Your prepared prompt is copied; paste it into the chat.",
+    aiOpenedNotCopied: "{provider} opened. Copy the prompt from AcaMesh and paste it into the chat.",
+    aiCopyError: "The AI site opened, but the prompt could not be copied automatically.",
+    invalidDoi: "Enter a valid DOI, for example 10.1038/s41586-020-2649-2.",
+    searchingDoi: "Searching the DOI record…",
+    doiNotFound: "DOI record not found.",
+    untitledSource: "Untitled source",
+    authorUnavailable: "Author unavailable",
+    yearUnavailable: "Year unavailable",
+    openDoi: "Open DOI record ↗",
+    saveToLibrary: "Save to Library",
+    savedToLibrary: "Saved to Library ✓",
+    noCollaborators: "No collaborators added yet.",
+    noTasks: "No tasks added yet.",
+    deleteTask: "Delete",
+    loginRequired: "Please log in before sending a source for review.",
+    sendingReview: "Sending for review…",
+    sourceSent: "Your source was sent for admin review.",
+    accountCreating: "Creating your account…",
+    signingIn: "Signing you in…",
+    accountCreated: "Account created. Check your email to confirm your account.",
+    genericError: "Something went wrong. Please try again.",
+    welcome: "Welcome {name}",
+    readOpenAccess: "Read open access →",
+    communityReviewed: "Community reviewed"
+  },
+  tr: {
+    preparing: "Hazırlanıyor…",
+    aiOpenedCopied: "{provider} açıldı. Hazırlanan prompt panoya kopyalandı; sohbet alanına yapıştırabilirsiniz.",
+    aiOpenedNotCopied: "{provider} açıldı. Promptu AcaMesh'ten kopyalayıp sohbet alanına yapıştırın.",
+    aiCopyError: "AI sitesi açıldı ancak prompt otomatik olarak kopyalanamadı.",
+    invalidDoi: "Geçerli bir DOI girin; örneğin 10.1038/s41586-020-2649-2.",
+    searchingDoi: "DOI kaydı aranıyor…",
+    doiNotFound: "DOI kaydı bulunamadı.",
+    untitledSource: "Başlıksız kaynak",
+    authorUnavailable: "Yazar bilgisi yok",
+    yearUnavailable: "Yıl bilgisi yok",
+    openDoi: "DOI kaydını aç ↗",
+    saveToLibrary: "Kütüphaneye kaydet",
+    savedToLibrary: "Kütüphaneye kaydedildi ✓",
+    noCollaborators: "Henüz çalışma arkadaşı eklenmedi.",
+    noTasks: "Henüz görev eklenmedi.",
+    deleteTask: "Sil",
+    loginRequired: "Kaynak göndermek için önce giriş yapın.",
+    sendingReview: "İncelemeye gönderiliyor…",
+    sourceSent: "Kaynağınız yönetici incelemesine gönderildi.",
+    accountCreating: "Hesabınız oluşturuluyor…",
+    signingIn: "Giriş yapılıyor…",
+    accountCreated: "Hesap oluşturuldu. Onaylamak için e-postanızı kontrol edin.",
+    genericError: "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.",
+    welcome: "Hoş geldiniz, {name}",
+    readOpenAccess: "Açık erişimde oku →",
+    communityReviewed: "Topluluk tarafından incelendi"
+  },
+  ar: {
+    preparing: "جارٍ التحضير…",
+    aiOpenedCopied: "تم فتح {provider}. نُسخ الطلب إلى الحافظة؛ الصقه في المحادثة.",
+    aiOpenedNotCopied: "تم فتح {provider}. انسخ الطلب من AcaMesh والصقه في المحادثة.",
+    aiCopyError: "فُتح موقع الذكاء الاصطناعي، لكن تعذر نسخ الطلب تلقائياً.",
+    invalidDoi: "أدخل DOI صالحاً، مثل 10.1038/s41586-020-2649-2.",
+    searchingDoi: "جارٍ البحث عن سجل DOI…",
+    doiNotFound: "لم يُعثر على سجل DOI.",
+    untitledSource: "مصدر بلا عنوان",
+    authorUnavailable: "بيانات المؤلف غير متاحة",
+    yearUnavailable: "السنة غير متاحة",
+    openDoi: "فتح سجل DOI ↗",
+    saveToLibrary: "حفظ في المكتبة",
+    savedToLibrary: "تم الحفظ في المكتبة ✓",
+    noCollaborators: "لم تتم إضافة متعاونين بعد.",
+    noTasks: "لم تتم إضافة مهام بعد.",
+    deleteTask: "حذف",
+    loginRequired: "يرجى تسجيل الدخول قبل إرسال مصدر للمراجعة.",
+    sendingReview: "جارٍ الإرسال للمراجعة…",
+    sourceSent: "تم إرسال مصدرك لمراجعة المسؤول.",
+    accountCreating: "جارٍ إنشاء حسابك…",
+    signingIn: "جارٍ تسجيل الدخول…",
+    accountCreated: "تم إنشاء الحساب. تحقق من بريدك لتأكيد الحساب.",
+    genericError: "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    welcome: "مرحباً {name}",
+    readOpenAccess: "قراءة الوصول المفتوح →",
+    communityReviewed: "راجعه المجتمع"
+  },
+  es: {
+    preparing: "Preparando…", aiOpenedCopied: "{provider} se ha abierto. El prompt se copió; pégalo en el chat.", aiOpenedNotCopied: "{provider} se ha abierto. Copia el prompt de AcaMesh y pégalo en el chat.", aiCopyError: "El sitio de IA se abrió, pero no se pudo copiar el prompt automáticamente.", invalidDoi: "Introduce un DOI válido, por ejemplo 10.1038/s41586-020-2649-2.", searchingDoi: "Buscando el registro DOI…", doiNotFound: "No se encontró el registro DOI.", untitledSource: "Fuente sin título", authorUnavailable: "Autor no disponible", yearUnavailable: "Año no disponible", openDoi: "Abrir registro DOI ↗", saveToLibrary: "Guardar en biblioteca", savedToLibrary: "Guardado en la biblioteca ✓", noCollaborators: "Aún no se han añadido colaboradores.", noTasks: "Aún no se han añadido tareas.", deleteTask: "Eliminar", loginRequired: "Inicia sesión antes de enviar una fuente para revisión.", sendingReview: "Enviando para revisión…", sourceSent: "Tu fuente se envió para revisión administrativa.", accountCreating: "Creando tu cuenta…", signingIn: "Iniciando sesión…", accountCreated: "Cuenta creada. Revisa tu correo para confirmarla.", genericError: "Algo salió mal. Inténtalo de nuevo.", welcome: "Bienvenido/a, {name}", readOpenAccess: "Leer en acceso abierto →", communityReviewed: "Revisado por la comunidad"
+  },
+  fr: {
+    preparing: "Préparation…", aiOpenedCopied: "{provider} est ouvert. Le prompt a été copié ; collez-le dans le chat.", aiOpenedNotCopied: "{provider} est ouvert. Copiez le prompt depuis AcaMesh et collez-le dans le chat.", aiCopyError: "Le site d’IA est ouvert, mais le prompt n’a pas pu être copié automatiquement.", invalidDoi: "Saisissez un DOI valide, par exemple 10.1038/s41586-020-2649-2.", searchingDoi: "Recherche de la notice DOI…", doiNotFound: "Notice DOI introuvable.", untitledSource: "Source sans titre", authorUnavailable: "Auteur indisponible", yearUnavailable: "Année indisponible", openDoi: "Ouvrir la notice DOI ↗", saveToLibrary: "Enregistrer dans la bibliothèque", savedToLibrary: "Enregistré dans la bibliothèque ✓", noCollaborators: "Aucun collaborateur ajouté pour le moment.", noTasks: "Aucune tâche ajoutée pour le moment.", deleteTask: "Supprimer", loginRequired: "Connectez-vous avant d’envoyer une source à la modération.", sendingReview: "Envoi pour vérification…", sourceSent: "Votre source a été envoyée à la modération.", accountCreating: "Création de votre compte…", signingIn: "Connexion…", accountCreated: "Compte créé. Consultez votre e-mail pour le confirmer.", genericError: "Une erreur s’est produite. Réessayez.", welcome: "Bienvenue, {name}", readOpenAccess: "Lire en accès ouvert →", communityReviewed: "Vérifié par la communauté"
+  },
+  de: {
+    preparing: "Wird vorbereitet…", aiOpenedCopied: "{provider} wurde geöffnet. Der Prompt wurde kopiert; fügen Sie ihn im Chat ein.", aiOpenedNotCopied: "{provider} wurde geöffnet. Kopieren Sie den Prompt aus AcaMesh in den Chat.", aiCopyError: "Die KI-Seite wurde geöffnet, aber der Prompt konnte nicht automatisch kopiert werden.", invalidDoi: "Geben Sie eine gültige DOI ein, z. B. 10.1038/s41586-020-2649-2.", searchingDoi: "DOI-Datensatz wird gesucht…", doiNotFound: "DOI-Datensatz nicht gefunden.", untitledSource: "Quelle ohne Titel", authorUnavailable: "Autor nicht verfügbar", yearUnavailable: "Jahr nicht verfügbar", openDoi: "DOI-Datensatz öffnen ↗", saveToLibrary: "In Bibliothek speichern", savedToLibrary: "In Bibliothek gespeichert ✓", noCollaborators: "Noch keine Mitwirkenden hinzugefügt.", noTasks: "Noch keine Aufgaben hinzugefügt.", deleteTask: "Löschen", loginRequired: "Melden Sie sich an, bevor Sie eine Quelle zur Prüfung senden.", sendingReview: "Wird zur Prüfung gesendet…", sourceSent: "Ihre Quelle wurde zur Admin-Prüfung gesendet.", accountCreating: "Konto wird erstellt…", signingIn: "Anmeldung…", accountCreated: "Konto erstellt. Prüfen Sie Ihre E-Mail zur Bestätigung.", genericError: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.", welcome: "Willkommen, {name}", readOpenAccess: "Open Access lesen →", communityReviewed: "Von der Community geprüft"
+  },
+  ja: {
+    preparing: "準備中…", aiOpenedCopied: "{provider}を開きました。プロンプトをコピーしましたので、チャットに貼り付けてください。", aiOpenedNotCopied: "{provider}を開きました。AcaMeshからプロンプトをコピーしてチャットに貼り付けてください。", aiCopyError: "AIサイトは開きましたが、プロンプトを自動コピーできませんでした。", invalidDoi: "有効なDOIを入力してください（例：10.1038/s41586-020-2649-2）。", searchingDoi: "DOIレコードを検索中…", doiNotFound: "DOIレコードが見つかりません。", untitledSource: "タイトルなしの情報源", authorUnavailable: "著者不明", yearUnavailable: "年不明", openDoi: "DOIレコードを開く ↗", saveToLibrary: "ライブラリに保存", savedToLibrary: "ライブラリに保存しました ✓", noCollaborators: "共同研究者はまだ追加されていません。", noTasks: "タスクはまだ追加されていません。", deleteTask: "削除", loginRequired: "情報源を審査に送る前にログインしてください。", sendingReview: "審査に送信中…", sourceSent: "情報源を管理者の審査に送信しました。", accountCreating: "アカウントを作成中…", signingIn: "ログイン中…", accountCreated: "アカウントを作成しました。確認メールを確認してください。", genericError: "問題が発生しました。もう一度お試しください。", welcome: "ようこそ、{name}さん", readOpenAccess: "オープンアクセスで読む →", communityReviewed: "コミュニティ確認済み"
+  },
+  ko: {
+    preparing: "준비 중…", aiOpenedCopied: "{provider}을(를) 열었습니다. 프롬프트를 복사했으니 채팅에 붙여 넣으세요.", aiOpenedNotCopied: "{provider}을(를) 열었습니다. AcaMesh에서 프롬프트를 복사해 채팅에 붙여 넣으세요.", aiCopyError: "AI 사이트는 열렸지만 프롬프트를 자동으로 복사하지 못했습니다.", invalidDoi: "유효한 DOI를 입력하세요(예: 10.1038/s41586-020-2649-2).", searchingDoi: "DOI 기록을 검색하는 중…", doiNotFound: "DOI 기록을 찾지 못했습니다.", untitledSource: "제목 없는 자료", authorUnavailable: "저자 정보 없음", yearUnavailable: "연도 정보 없음", openDoi: "DOI 기록 열기 ↗", saveToLibrary: "라이브러리에 저장", savedToLibrary: "라이브러리에 저장됨 ✓", noCollaborators: "아직 협력자가 추가되지 않았습니다.", noTasks: "아직 작업이 추가되지 않았습니다.", deleteTask: "삭제", loginRequired: "자료를 검토에 보내기 전에 로그인하세요.", sendingReview: "검토를 위해 보내는 중…", sourceSent: "자료가 관리자 검토로 전송되었습니다.", accountCreating: "계정을 만드는 중…", signingIn: "로그인 중…", accountCreated: "계정이 생성되었습니다. 확인 이메일을 확인하세요.", genericError: "문제가 발생했습니다. 다시 시도해 주세요.", welcome: "환영합니다, {name}님", readOpenAccess: "오픈 액세스로 읽기 →", communityReviewed: "커뮤니티 검토 완료"
+  },
+  zh: {
+    preparing: "准备中…", aiOpenedCopied: "已打开 {provider}。提示词已复制，请粘贴到聊天中。", aiOpenedNotCopied: "已打开 {provider}。请从 AcaMesh 复制提示词并粘贴到聊天中。", aiCopyError: "AI 网站已打开，但无法自动复制提示词。", invalidDoi: "请输入有效 DOI，例如 10.1038/s41586-020-2649-2。", searchingDoi: "正在搜索 DOI 记录…", doiNotFound: "未找到 DOI 记录。", untitledSource: "无标题资料", authorUnavailable: "作者信息不可用", yearUnavailable: "年份不可用", openDoi: "打开 DOI 记录 ↗", saveToLibrary: "保存到资料库", savedToLibrary: "已保存到资料库 ✓", noCollaborators: "尚未添加合作者。", noTasks: "尚未添加任务。", deleteTask: "删除", loginRequired: "发送资料审核前请先登录。", sendingReview: "正在提交审核…", sourceSent: "资料已提交管理员审核。", accountCreating: "正在创建账户…", signingIn: "正在登录…", accountCreated: "账户已创建。请检查邮件完成确认。", genericError: "出了点问题，请重试。", welcome: "欢迎，{name}", readOpenAccess: "阅读开放获取版本 →", communityReviewed: "社区已审核"
+  }
+};
+
+const dynamicUiTranslations = {
+  popupBlocked: { en: "The AI site could not open. Allow pop-ups for AcaMesh and try again.", tr: "AI sitesi açılamadı. AcaMesh için açılır pencerelere izin verip tekrar deneyin.", ar: "تعذر فتح موقع الذكاء الاصطناعي. اسمح بالنوافذ المنبثقة لـ AcaMesh وحاول مرة أخرى.", es: "No se pudo abrir el sitio de IA. Permite las ventanas emergentes para AcaMesh e inténtalo de nuevo.", fr: "Le site d’IA n’a pas pu s’ouvrir. Autorisez les fenêtres contextuelles pour AcaMesh et réessayez.", de: "Die KI-Seite konnte nicht geöffnet werden. Erlauben Sie Pop-ups für AcaMesh und versuchen Sie es erneut.", ja: "AIサイトを開けませんでした。AcaMeshのポップアップを許可して再試行してください。", ko: "AI 사이트를 열 수 없습니다. AcaMesh의 팝업을 허용한 후 다시 시도하세요.", zh: "无法打开 AI 网站。请允许 AcaMesh 弹出窗口后重试。" },
+  approvedSource: { en: "APPROVED SOURCE", tr: "ONAYLANMIŞ KAYNAK", ar: "مصدر معتمد", es: "FUENTE APROBADA", fr: "SOURCE APPROUVÉE", de: "FREIGEGEBENE QUELLE", ja: "承認済み情報源", ko: "승인된 자료", zh: "已批准资料" },
+  approvedEmpty: { en: "Approved community sources will appear here.", tr: "Onaylanan topluluk kaynakları burada görünecek.", ar: "ستظهر مصادر المجتمع المعتمدة هنا.", es: "Las fuentes comunitarias aprobadas aparecerán aquí.", fr: "Les sources communautaires approuvées apparaîtront ici.", de: "Hier erscheinen freigegebene Community-Quellen.", ja: "承認されたコミュニティ情報源がここに表示されます。", ko: "승인된 커뮤니티 자료가 여기에 표시됩니다.", zh: "已批准的社区资料将在这里显示。" },
+  openAccessSource: { en: "Open-access research source.", tr: "Açık erişimli araştırma kaynağı.", ar: "مصدر بحث متاح للوصول المفتوح.", es: "Fuente de investigación de acceso abierto.", fr: "Source de recherche en accès ouvert.", de: "Open-Access-Forschungsquelle.", ja: "オープンアクセスの研究情報源。", ko: "오픈 액세스 연구 자료.", zh: "开放获取研究资料。" },
+  toRead: { en: "To read", tr: "Okunacak", ar: "للقراءة", es: "Por leer", fr: "À lire", de: "Zu lesen", ja: "未読", ko: "읽을 예정", zh: "待阅读" },
+  reading: { en: "Reading", tr: "Okunuyor", ar: "قيد القراءة", es: "Leyendo", fr: "En lecture", de: "Wird gelesen", ja: "読書中", ko: "읽는 중", zh: "阅读中" },
+  completed: { en: "Completed", tr: "Tamamlandı", ar: "مكتمل", es: "Completado", fr: "Terminé", de: "Abgeschlossen", ja: "完了", ko: "완료", zh: "已完成" },
+  source: { en: "source", tr: "kaynak", ar: "مصدر", es: "fuente", fr: "source", de: "Quelle", ja: "件", ko: "개 자료", zh: "个资料" },
+  sources: { en: "sources", tr: "kaynak", ar: "مصادر", es: "fuentes", fr: "sources", de: "Quellen", ja: "件", ko: "개 자료", zh: "个资料" },
+  ofMatrix: { en: "of your matrix", tr: "matrisinizde", ar: "من مصفوفتك", es: "de tu matriz", fr: "de votre matrice", de: "Ihrer Matrix", ja: "マトリクス内", ko: "매트릭스 중", zh: "的矩阵" },
+  readingStatusFor: { en: "Reading status for", tr: "Okuma durumu:", ar: "حالة القراءة لـ", es: "Estado de lectura de", fr: "État de lecture de", de: "Lesestatus für", ja: "読書状況：", ko: "읽기 상태:", zh: "阅读状态：" },
+  savedSource: { en: "Saved source", tr: "Kaydedilen kaynak", ar: "مصدر محفوظ", es: "Fuente guardada", fr: "Source enregistrée", de: "Gespeicherte Quelle", ja: "保存した情報源", ko: "저장된 자료", zh: "已保存资料" },
+  openEntry: { en: "Open entry →", tr: "Kaydı aç →", ar: "فتح السجل →", es: "Abrir entrada →", fr: "Ouvrir la fiche →", de: "Eintrag öffnen →", ja: "記録を開く →", ko: "항목 열기 →", zh: "打开条目 →" },
+  removeFromLibrary: { en: "Remove from library", tr: "Kütüphaneden kaldır", ar: "إزالة من المكتبة", es: "Eliminar de la biblioteca", fr: "Retirer de la bibliothèque", de: "Aus Bibliothek entfernen", ja: "ライブラリから削除", ko: "라이브러리에서 삭제", zh: "从资料库移除" },
+  copyCitation: { en: "Copy citation", tr: "Atıfı kopyala", ar: "نسخ الاقتباس", es: "Copiar cita", fr: "Copier la citation", de: "Zitat kopieren", ja: "引用をコピー", ko: "인용 복사", zh: "复制引用" },
+  remove: { en: "Remove", tr: "Kaldır", ar: "إزالة", es: "Eliminar", fr: "Retirer", de: "Entfernen", ja: "削除", ko: "삭제", zh: "移除" },
+  changesSaved: { en: "Changes saved in this browser.", tr: "Değişiklikler bu tarayıcıya kaydedildi.", ar: "تم حفظ التغييرات في هذا المتصفح.", es: "Cambios guardados en este navegador.", fr: "Modifications enregistrées dans ce navigateur.", de: "Änderungen in diesem Browser gespeichert.", ja: "変更をこのブラウザーに保存しました。", ko: "변경 사항이 이 브라우저에 저장되었습니다.", zh: "更改已保存到此浏览器。" },
+  copied: { en: "Copied ✓", tr: "Kopyalandı ✓", ar: "تم النسخ ✓", es: "Copiado ✓", fr: "Copié ✓", de: "Kopiert ✓", ja: "コピーしました ✓", ko: "복사됨 ✓", zh: "已复制 ✓" },
+  copyFailed: { en: "Copy failed. Select the citation text manually.", tr: "Kopyalama başarısız. Atıf metnini elle seçin.", ar: "فشل النسخ. حدد نص الاقتباس يدوياً.", es: "No se pudo copiar. Selecciona el texto manualmente.", fr: "Échec de la copie. Sélectionnez le texte manuellement.", de: "Kopieren fehlgeschlagen. Markieren Sie den Text manuell.", ja: "コピーに失敗しました。引用文を手動で選択してください。", ko: "복사하지 못했습니다. 인용문을 직접 선택하세요.", zh: "复制失败。请手动选择引用文本。" },
+  sourceRemoved: { en: "Source removed from the matrix.", tr: "Kaynak matrise kaldırıldı.", ar: "تمت إزالة المصدر من المصفوفة.", es: "Fuente eliminada de la matriz.", fr: "Source retirée de la matrice.", de: "Quelle aus der Matrix entfernt.", ja: "情報源をマトリクスから削除しました。", ko: "자료가 매트릭스에서 삭제되었습니다.", zh: "资料已从矩阵移除。" },
+  citationsSelected: { en: "citations selected.", tr: "atıf biçimi seçildi.", ar: "تم اختيار نمط الاقتباس.", es: "citas seleccionadas.", fr: "citations sélectionnées.", de: "Zitate ausgewählt.", ja: "の引用形式を選択しました。", ko: "인용 형식이 선택되었습니다.", zh: "引用格式已选择。" },
+  matrixSaved: { en: "Literature Matrix saved.", tr: "Literatür Matrisi kaydedildi.", ar: "تم حفظ مصفوفة الأدبيات.", es: "Matriz de literatura guardada.", fr: "Matrice bibliographique enregistrée.", de: "Literaturmatrix gespeichert.", ja: "文献マトリクスを保存しました。", ko: "문헌 매트릭스가 저장되었습니다.", zh: "文献矩阵已保存。" },
+  backupDownloaded: { en: "Backup downloaded.", tr: "Yedek indirildi.", ar: "تم تنزيل النسخة الاحتياطية.", es: "Copia de seguridad descargada.", fr: "Sauvegarde téléchargée.", de: "Sicherung heruntergeladen.", ja: "バックアップをダウンロードしました。", ko: "백업이 다운로드되었습니다.", zh: "备份已下载。" },
+  invalidBackup: { en: "This file is not a valid AcaMesh backup.", tr: "Bu dosya geçerli bir AcaMesh yedeği değil.", ar: "هذا الملف ليس نسخة احتياطية صالحة لـ AcaMesh.", es: "Este archivo no es una copia válida de AcaMesh.", fr: "Ce fichier n’est pas une sauvegarde AcaMesh valide.", de: "Diese Datei ist keine gültige AcaMesh-Sicherung.", ja: "このファイルは有効なAcaMeshバックアップではありません。", ko: "이 파일은 유효한 AcaMesh 백업이 아닙니다.", zh: "此文件不是有效的 AcaMesh 备份。" },
+  backupRestored: { en: "Backup restored successfully.", tr: "Yedek başarıyla geri yüklendi.", ar: "تمت استعادة النسخة الاحتياطية بنجاح.", es: "Copia de seguridad restaurada correctamente.", fr: "Sauvegarde restaurée.", de: "Sicherung erfolgreich wiederhergestellt.", ja: "バックアップを復元しました。", ko: "백업이 복원되었습니다.", zh: "备份已成功恢复。" },
+  addResearchQuestion: { en: "Add a research question", tr: "Bir araştırma sorusu ekleyin", ar: "أضف سؤالاً بحثياً", es: "Añade una pregunta de investigación", fr: "Ajoutez une question de recherche", de: "Forschungsfrage hinzufügen", ja: "研究の問いを追加", ko: "연구 질문 추가", zh: "添加研究问题" },
+  addMethod: { en: "Add method", tr: "Yöntem ekleyin", ar: "أضف المنهج", es: "Añade el método", fr: "Ajoutez la méthode", de: "Methode hinzufügen", ja: "方法を追加", ko: "방법 추가", zh: "添加方法" },
+  addFindings: { en: "Add findings", tr: "Bulguları ekleyin", ar: "أضف النتائج", es: "Añade los hallazgos", fr: "Ajoutez les résultats", de: "Ergebnisse hinzufügen", ja: "結果を追加", ko: "결과 추가", zh: "添加发现" },
+  addNotes: { en: "Add notes", tr: "Not ekleyin", ar: "أضف ملاحظات", es: "Añade notas", fr: "Ajoutez des notes", de: "Notizen hinzufügen", ja: "メモを追加", ko: "메모 추가", zh: "添加笔记" }
+};
+
+Object.entries(dynamicUiTranslations).forEach(([key, values]) => {
+  Object.entries(values).forEach(([language, value]) => {
+    if (runtimeTranslations[language]) runtimeTranslations[language][key] = value;
+  });
+});
+
+function runtimeText(key, fallback = "") {
+  const language = getLanguage();
+  const value = runtimeTranslations[language]?.[key] || runtimeTranslations.en[key] || translations[language]?.[key] || translations.en[key] || fallback;
+  return value;
+}
+
+function interpolateRuntimeText(key, fallback, values = {}) {
+  return Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), runtimeText(key, fallback));
+}
+
+window.AcaMeshI18n = {
+  t: runtimeText,
+  format: interpolateRuntimeText,
+  getLanguage
+};
+
 const languageOptions = [
   ["en", "English"],
   ["tr", "Türkçe"],
@@ -887,6 +1046,8 @@ function translatePage(language) {
     toggle.title = textFor(theme === "dark" ? "lightMode" : "darkMode", language);
     toggle.setAttribute("aria-label", toggle.title);
   }
+
+  window.dispatchEvent(new CustomEvent("acamesh:languagechange", { detail: { language } }));
 }
 
 const theme = getTheme();

@@ -2,9 +2,27 @@ const libraryKey = "acamesh-library";
 const workspaceId = new URLSearchParams(window.location.search).get("workspace") || "default";
 const collaboratorsKey = `acamesh-collaborators-${workspaceId}`;
 const tasksKey = `acamesh-tasks-${workspaceId}`;
+const i18n = window.AcaMeshI18n;
+const text = (key, fallback) => i18n?.t(key, fallback) || fallback;
 
-const read = (key) => JSON.parse(localStorage.getItem(key) || "[]");
+const read = (key) => {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+};
 const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+function escapeHtml(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
 
 const doiForm = document.querySelector("#doiForm");
 const doiInput = document.querySelector("#doiInput");
@@ -16,28 +34,29 @@ doiForm?.addEventListener("submit", async (event) => {
   const match = raw.match(/10\.\d{4,9}\/[\S]+/i);
 
   if (!match) {
-    doiResult.textContent = "Enter a valid DOI, for example 10.1038/s41586-020-2649-2.";
+    doiResult.textContent = text("invalidDoi", "Enter a valid DOI, for example 10.1038/s41586-020-2649-2.");
     return;
   }
 
   const doi = match[0].replace(/[.,;]+$/, "");
-  doiResult.textContent = "Searching the DOI record…";
+  doiResult.textContent = text("searchingDoi", "Searching the DOI record…");
 
   try {
     const response = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
-    if (!response.ok) throw new Error("DOI record not found.");
+    if (!response.ok) throw new Error(text("doiNotFound", "DOI record not found."));
     const { message } = await response.json();
-    const title = message.title?.[0] || "Untitled source";
+    const title = message.title?.[0] || text("untitledSource", "Untitled source");
     const authors = (message.author || [])
       .map((author) => `${author.given || ""} ${author.family || ""}`.trim())
       .join(", ");
-    const year = message.published?.["date-parts"]?.[0]?.[0] || "Year unavailable";
+    const authorLabel = authors || text("authorUnavailable", "Author unavailable");
+    const year = message.published?.["date-parts"]?.[0]?.[0] || text("yearUnavailable", "Year unavailable");
 
     doiResult.innerHTML = `
-      <strong>${title}</strong>
-      <span>${authors || "Author unavailable"} · ${year}</span>
-      <a href="https://doi.org/${encodeURIComponent(doi)}" target="_blank" rel="noreferrer">Open DOI record ↗</a>
-      <button type="button" class="text-button" id="saveDoi">Save to Library</button>
+      <strong>${escapeHtml(title)}</strong>
+      <span>${escapeHtml(authorLabel)} · ${escapeHtml(year)}</span>
+      <a href="https://doi.org/${encodeURIComponent(doi)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text("openDoi", "Open DOI record ↗"))}</a>
+      <button type="button" class="text-button" id="saveDoi">${escapeHtml(text("saveToLibrary", "Save to Library"))}</button>
     `;
 
     document.querySelector("#saveDoi").addEventListener("click", () => {
@@ -47,11 +66,11 @@ doiForm?.addEventListener("submit", async (event) => {
           id: doi,
           type: "DOI SOURCE",
           title,
-          summary: `${authors || "Author unavailable"} · ${year}`
+          summary: `${authorLabel} · ${year}`
         });
         write(libraryKey, library);
       }
-      document.querySelector("#saveDoi").textContent = "Saved to Library ✓";
+      document.querySelector("#saveDoi").textContent = text("savedToLibrary", "Saved to Library ✓");
     });
   } catch (error) {
     doiResult.textContent = error.message || "The DOI search could not be completed.";
@@ -65,8 +84,8 @@ function renderCollaborators() {
   if (!collaboratorList) return;
   const collaborators = read(collaboratorsKey);
   collaboratorList.innerHTML = collaborators.length
-    ? collaborators.map((email) => `<span class="tool-chip">${email}</span>`).join("")
-    : "<span class=\"tool-muted\">No collaborators added yet.</span>";
+    ? collaborators.map((email) => `<span class="tool-chip">${escapeHtml(email)}</span>`).join("")
+    : `<span class="tool-muted">${escapeHtml(text("noCollaborators", "No collaborators added yet."))}</span>`;
 }
 
 inviteForm?.addEventListener("submit", (event) => {
@@ -89,11 +108,11 @@ function renderTasks() {
     ? tasks.map((task, index) => `
       <div class="task-row ${task.done ? "is-done" : ""}">
         <input type="checkbox" data-task-index="${index}" ${task.done ? "checked" : ""}>
-        <span>${task.text}</span>
-        <button type="button" class="delete-task" data-delete-task-index="${index}">Delete</button>
+        <span>${escapeHtml(task.text)}</span>
+        <button type="button" class="delete-task" data-delete-task-index="${index}">${escapeHtml(text("deleteTask", "Delete"))}</button>
       </div>
     `).join("")
-    : "<span class=\"tool-muted\">No tasks added yet.</span>";
+    : `<span class="tool-muted">${escapeHtml(text("noTasks", "No tasks added yet."))}</span>`;
 
   taskList.querySelectorAll("input[data-task-index]").forEach((checkbox) => {
     checkbox.addEventListener("change", () => {
@@ -126,3 +145,8 @@ taskForm?.addEventListener("submit", (event) => {
 
 renderCollaborators();
 renderTasks();
+
+window.addEventListener("acamesh:languagechange", () => {
+  renderCollaborators();
+  renderTasks();
+});

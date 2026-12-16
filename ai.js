@@ -23,6 +23,12 @@ const contextInput = document.querySelector("#aiContext");
 const providerInput = document.querySelector("#aiProvider");
 const submitButton = form?.querySelector("[type=submit]");
 const status = document.querySelector("#aiStatus");
+const i18n = window.AcaMeshI18n;
+
+function text(key, fallback, values) {
+  if (values && i18n?.format) return i18n.format(key, fallback, values);
+  return i18n?.t(key, fallback) || fallback;
+}
 
 function setStatus(message, type = "success") {
   if (!status) return;
@@ -65,23 +71,27 @@ form?.addEventListener("submit", async (event) => {
   ].join("\n\n");
 
   submitButton.disabled = true;
-  submitButton.textContent = "Preparing…";
+  submitButton.textContent = text("preparing", "Preparing…");
   status.hidden = true;
+  const providerWindow = window.open(provider.url, "_blank", "noopener,noreferrer");
 
   try {
     const copied = await copyPrompt(prompt);
-    window.open(provider.url, "_blank", "noopener,noreferrer");
+    if (!providerWindow) {
+      setStatus(text("popupBlocked", "The AI site could not open. Allow pop-ups for AcaMesh and try again."), "error");
+      return;
+    }
     setStatus(
       copied
-        ? `${provider.name} opened. Your prepared prompt is copied; paste it into the chat.`
-        : `${provider.name} opened. Please copy the prompt from AcaMesh and paste it into the chat.`,
+        ? text("aiOpenedCopied", "{provider} opened. Your prepared prompt is copied; paste it into the chat.", { provider: provider.name })
+        : text("aiOpenedNotCopied", "{provider} opened. Copy the prompt from AcaMesh and paste it into the chat.", { provider: provider.name }),
       copied ? "success" : "error"
     );
   } catch (error) {
     console.warn("Could not prepare AI prompt:", error);
-    setStatus("The AI site opened, but the prompt could not be copied automatically.", "error");
+    setStatus(text("aiCopyError", "The AI site opened, but the prompt could not be copied automatically."), "error");
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Open selected AI →";
+    submitButton.textContent = text("aiSubmit", "Open selected AI →");
   }
 });

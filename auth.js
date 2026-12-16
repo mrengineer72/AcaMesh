@@ -4,6 +4,8 @@ const form = document.querySelector("#authForm");
 const status = document.querySelector("#authStatus");
 const isSignup = document.body.classList.contains("signup-page");
 const inviteToken = new URLSearchParams(window.location.search).get("invite");
+const i18n = window.AcaMeshI18n;
+const text = (key, fallback) => i18n?.t(key, fallback) || fallback;
 
 function showStatus(message, type = "info") {
   status.textContent = message;
@@ -15,7 +17,7 @@ form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitButton = form.querySelector("button[type=submit]");
   submitButton.disabled = true;
-  showStatus(isSignup ? "Creating your account…" : "Signing you in…");
+  showStatus(isSignup ? text("accountCreating", "Creating your account…") : text("signingIn", "Signing you in…"));
 
   const email = document.querySelector("#email").value.trim();
   const password = document.querySelector("#password").value;
@@ -38,7 +40,7 @@ form?.addEventListener("submit", async (event) => {
         }
       });
       if (error) throw error;
-      showStatus("Account created. Check your email to confirm your account.", "success");
+      showStatus(text("accountCreated", "Account created. Check your email to confirm your account."), "success");
       form.reset();
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -48,7 +50,7 @@ form?.addEventListener("submit", async (event) => {
         : "index.html";
     }
   } catch (error) {
-    showStatus(error.message || "Something went wrong. Please try again.", "error");
+    showStatus(error.message || text("genericError", "Something went wrong. Please try again."), "error");
   } finally {
     submitButton.disabled = false;
   }
