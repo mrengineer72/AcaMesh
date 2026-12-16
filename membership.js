@@ -2,6 +2,10 @@ import { supabase } from "./supabase-client.js";
 
 const form = document.querySelector("#membershipForm");
 const status = document.querySelector("#membershipStatus");
+const returnTo = new URLSearchParams(window.location.search).get("return");
+const backLink = document.querySelector("#membershipBackLink");
+
+if (backLink && returnTo === "admin.html") backLink.href = "admin.html";
 
 function showStatus(message, type = "info") {
   status.textContent = message;

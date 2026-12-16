@@ -7,10 +7,11 @@ if (actions) {
   const joinLink = actions.querySelector("#joinLink, .join-button");
   const welcomeUser = actions.querySelector("#welcomeUser") || document.createElement("a");
   const signOutButton = actions.querySelector("#signOutButton") || document.createElement("button");
+  const returnFromProfile = window.location.pathname.endsWith("/admin.html") ? "?return=admin.html" : "";
 
   welcomeUser.id = "welcomeUser";
   welcomeUser.className = "welcome-user";
-  welcomeUser.href = "membership.html";
+  welcomeUser.href = `membership.html${returnFromProfile}`;
   signOutButton.id = "signOutButton";
   signOutButton.className = "sign-out-button";
   signOutButton.type = "button";
