@@ -403,19 +403,8 @@ function translatePage(language) {
   }
 }
 
-function ensureAiLink() {
-  const nav = document.querySelector(".main-nav:not(.admin-private-nav)");
-  if (!nav || nav.querySelector('a[href="ai.html"]')) return;
-  const link = document.createElement("a");
-  link.href = "ai.html";
-  link.dataset.i18n = "askAi";
-  link.textContent = "Ask AcaMesh";
-  nav.append(link);
-}
-
 const theme = getTheme();
 root.dataset.theme = theme;
-ensureAiLink();
 const tools = addPreferenceControls();
 
 tools.querySelector("#languageSelect")?.addEventListener("change", (event) => {
