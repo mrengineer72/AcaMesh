@@ -4,8 +4,16 @@ const form = document.querySelector("#membershipForm");
 const status = document.querySelector("#membershipStatus");
 const returnTo = new URLSearchParams(window.location.search).get("return");
 const backLink = document.querySelector("#membershipBackLink");
+const referrerPath = document.referrer ? new URL(document.referrer).pathname : "";
+const returnToAdmin = returnTo === "admin.html"
+  || referrerPath.endsWith("/admin.html")
+  || sessionStorage.getItem("acamesh-return-to") === "admin.html";
 
-if (backLink && returnTo === "admin.html") backLink.href = "admin.html";
+if (backLink && returnToAdmin) {
+  backLink.href = "admin.html";
+  backLink.textContent = "Back to Admin panel";
+  sessionStorage.removeItem("acamesh-return-to");
+}
 
 function showStatus(message, type = "info") {
   status.textContent = message;

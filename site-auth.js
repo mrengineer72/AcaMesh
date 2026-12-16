@@ -9,6 +9,8 @@ if (actions) {
   const signOutButton = actions.querySelector("#signOutButton") || document.createElement("button");
   const returnFromProfile = window.location.pathname.endsWith("/admin.html") ? "?return=admin.html" : "";
 
+  if (returnFromProfile) sessionStorage.setItem("acamesh-return-to", "admin.html");
+
   welcomeUser.id = "welcomeUser";
   welcomeUser.className = "welcome-user";
   welcomeUser.href = `membership.html${returnFromProfile}`;
