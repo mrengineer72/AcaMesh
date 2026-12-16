@@ -30,6 +30,8 @@
       <a href="collaborators.html">Collaborators</a>
       <a href="workspaces.html">Workspaces</a>
       <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="support.html">Support</a>
     </nav>
 
     <div class="auth-actions">
@@ -116,6 +118,8 @@
           <select id="subject" name="subject" required>
             <option value="">Choose a subject</option>
             <option value="feedback">Product feedback</option>
+            <option value="support">Technical support</option>
+            <option value="account">Account or login help</option>
             <option value="collaboration">Academic collaboration</option>
             <option value="community">Community proposal</option>
             <option value="privacy">Privacy request</option>
@@ -147,8 +151,10 @@
           </p>
 
           <p class="form-success" id="formSuccess">
-            Your message has been prepared. Please send it from your email client.
+            Your message has been received. We will respond by email.
           </p>
+
+          <p class="form-error" id="formError" role="alert"></p>
 
         </form>
 
@@ -179,6 +185,33 @@
       </div>
     </section>
 
+    <section class="section support-section" id="support">
+      <p class="section-label">03 / SUPPORT</p>
+
+      <div class="support-grid">
+        <article class="support-card">
+          <span>ACCOUNT</span>
+          <h2>Login and profile</h2>
+          <p>Use your account name to open profile details. If you cannot sign in, check that your email address is confirmed.</p>
+          <a href="login.html" class="arrow-link">Open login →</a>
+        </article>
+
+        <article class="support-card">
+          <span>RESEARCH TOOLS</span>
+          <h2>Library and matrix</h2>
+          <p>Save sources in Library, then use Literature Matrix to compare status, methods, findings, notes and citations.</p>
+          <a href="library.html" class="arrow-link">Open Library →</a>
+        </article>
+
+        <article class="support-card">
+          <span>COLLABORATION</span>
+          <h2>Workspaces</h2>
+          <p>Create your own workspace, add tasks and invite collaborators using their institutional email address.</p>
+          <a href="workspaces.html" class="arrow-link">Open Workspaces →</a>
+        </article>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -191,6 +224,7 @@
     <div class="footer-links">
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
+      <a href="contact.html#support">Support</a>
       <a href="privacy.html">Privacy</a>
       <a href="cookie-policy.html">Cookies</a>
       <a href="editorial-policy.html">Editorial Policy</a>
@@ -201,18 +235,7 @@
     <small>© 2026 AcaMesh</small>
   </footer>
 
-  <script>
-    const contactForm = document.querySelector("#contactForm");
-    const formSuccess = document.querySelector("#formSuccess");
-
-    contactForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      formSuccess.classList.add("visible");
-
-      contactForm.reset();
-    });
-  </script>
+  <script type="module" src="contact.js"></script>
 <div id="cookieBanner" class="cookie-banner">
   <div>
     <strong>Privacy and cookies</strong>

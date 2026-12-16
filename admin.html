@@ -48,6 +48,28 @@
         <div id="submissionList" class="admin-submission-list"></div>
       </div>
     </section>
+
+    <section class="section admin-section admin-support-section">
+      <div id="supportAdminPanel" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <p class="section-label">02 / SUPPORT INBOX</p>
+            <h2>Support <em>messages.</em></h2>
+          </div>
+          <div class="admin-toolbar-actions">
+            <label for="supportStatusFilter">Show</label>
+            <select id="supportStatusFilter">
+              <option value="new">New</option>
+              <option value="in_progress">In progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="all">All messages</option>
+            </select>
+            <button id="refreshSupport" type="button" class="text-button">Refresh inbox ↻</button>
+          </div>
+        </div>
+        <div id="supportMessageList" class="admin-submission-list"></div>
+      </div>
+    </section>
   </main>
 
   <script type="module" src="admin.js"></script>

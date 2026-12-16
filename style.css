@@ -1024,6 +1024,57 @@ textarea {
   display: block;
 }
 
+.form-error {
+  display: none;
+  color: #a64242;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.form-error.visible {
+  display: block;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 55px;
+}
+
+.support-card {
+  min-height: 300px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(248, 252, 253, .72);
+  box-shadow: 0 15px 32px rgba(32, 52, 69, .05);
+}
+
+.support-card > span {
+  color: var(--accent-dark);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.support-card h2 {
+  margin: 45px 0 14px;
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -3px;
+}
+
+.support-card p {
+  min-height: 95px;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.support-contact-section {
+  padding-bottom: 120px;
+}
+
 .entry-layout,
 .library-header {
   display: grid;
@@ -1800,6 +1851,26 @@ textarea {
   font-size: 12px;
 }
 
+.support-progress {
+  color: #9b6b27;
+  background: #fff8e8;
+}
+
+.support-sender {
+  margin: 7px 0 0 !important;
+  color: var(--slate) !important;
+  font-size: 12px !important;
+}
+
+.support-sender a {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.support-message-body {
+  white-space: pre-wrap;
+}
+
 .approve-submission {
   color: white;
   background: #3f8b70;
@@ -1819,6 +1890,10 @@ textarea {
   }
 
   .matrix-status-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .support-grid {
     grid-template-columns: 1fr;
   }
 

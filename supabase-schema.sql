@@ -181,3 +181,42 @@ drop policy if exists "admins can delete research submissions" on public.researc
 create policy "admins can delete research submissions"
 on public.research_submissions for delete to authenticated
 using (public.is_site_admin());
+
+create table if not exists public.support_messages (
+  id uuid primary key default gen_random_uuid(),
+  submitted_by uuid references auth.users(id) on delete set null,
+  name text not null check (char_length(trim(name)) between 2 and 120),
+  email text not null check (char_length(trim(email)) between 5 and 320),
+  subject text not null check (char_length(trim(subject)) between 2 and 120),
+  message text not null check (char_length(trim(message)) between 10 and 5000),
+  status text not null default 'new' check (status in ('new', 'in_progress', 'resolved')),
+  admin_note text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.support_messages enable row level security;
+
+grant insert on public.support_messages to anon, authenticated;
+grant select, update, delete on public.support_messages to authenticated;
+
+drop policy if exists "anyone can send support messages" on public.support_messages;
+create policy "anyone can send support messages"
+on public.support_messages for insert to anon, authenticated
+with check (submitted_by is null or submitted_by = auth.uid());
+
+drop policy if exists "admins can read support messages" on public.support_messages;
+create policy "admins can read support messages"
+on public.support_messages for select to authenticated
+using (public.is_site_admin());
+
+drop policy if exists "admins can update support messages" on public.support_messages;
+create policy "admins can update support messages"
+on public.support_messages for update to authenticated
+using (public.is_site_admin())
+with check (public.is_site_admin());
+
+drop policy if exists "admins can delete support messages" on public.support_messages;
+create policy "admins can delete support messages"
+on public.support_messages for delete to authenticated
+using (public.is_site_admin());
