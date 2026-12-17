@@ -933,7 +933,7 @@ function translateStaticContent(language) {
 
   elements.forEach((element) => {
     if (
-      element.matches("[data-i18n], .logo, .site-preference-tools, .site-preference-tools *, .welcome-user, .active-dot, .card-index, .owner-mark")
+      element.matches("[data-i18n], .logo, .site-preference-tools, .site-preference-tools *, .zoom-warning, .zoom-warning *, .welcome-user, .active-dot, .card-index, .owner-mark")
     ) return;
 
     const originalText = element.dataset.i18nOriginalText || elementTextForTranslation(element);
@@ -1037,3 +1037,67 @@ const contentObserver = new MutationObserver(() => {
   translateStaticContent(getLanguage());
 });
 contentObserver.observe(document.body, { childList: true, subtree: true });
+
+function getLikelyBrowserZoomState() {
+  if (!window.outerWidth || !window.innerWidth) return null;
+
+  // The outer/inner width ratio tracks desktop browser zoom without treating
+  // the operating system's display scale as a zoom setting.
+  const ratio = window.outerWidth / window.innerWidth;
+  if (ratio < 0.9) return { state: "low", ratio };
+  if (ratio > 1.45) return { state: "high", ratio };
+  return null;
+}
+
+function addZoomWarning() {
+  if (document.querySelector(".zoom-warning")) return document.querySelector(".zoom-warning");
+
+  const warning = document.createElement("aside");
+  warning.className = "zoom-warning";
+  warning.hidden = true;
+  warning.setAttribute("role", "alert");
+  warning.innerHTML = `
+    <div class="zoom-warning-copy">
+      <strong>Browser zoom outside the recommended range</strong>
+      <span data-zoom-warning-message></span>
+    </div>
+    <div class="zoom-warning-actions">
+      <button type="button" data-zoom-warning-reset>Show reset steps</button>
+      <button type="button" class="zoom-warning-dismiss" data-zoom-warning-dismiss aria-label="Dismiss zoom warning">×</button>
+    </div>
+  `;
+  document.body.append(warning);
+
+  warning.querySelector("[data-zoom-warning-reset]")?.addEventListener("click", () => {
+    warning.querySelector("[data-zoom-warning-message]").textContent = "Press Ctrl+0 in your browser to reset the zoom to 100%.";
+  });
+
+  warning.querySelector("[data-zoom-warning-dismiss]")?.addEventListener("click", () => {
+    warning.hidden = true;
+    warning.dataset.dismissed = "true";
+  });
+
+  return warning;
+}
+
+function updateZoomWarning() {
+  const warning = addZoomWarning();
+  const detected = getLikelyBrowserZoomState();
+  const message = warning.querySelector("[data-zoom-warning-message]");
+
+  if (!detected) {
+    warning.hidden = true;
+    warning.dataset.dismissed = "false";
+    return;
+  }
+
+  message.textContent = detected.state === "low"
+    ? "The page may be zoomed below 100%. Press Ctrl+0 to return to 100%."
+    : "The page may be zoomed above 150%. Press Ctrl+0 to return to 100%.";
+  warning.dataset.state = detected.state;
+  warning.hidden = warning.dataset.dismissed === "true";
+}
+
+updateZoomWarning();
+window.addEventListener("resize", updateZoomWarning, { passive: true });
+window.visualViewport?.addEventListener("resize", updateZoomWarning, { passive: true });
