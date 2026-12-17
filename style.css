@@ -77,6 +77,11 @@ a {
   color: var(--navy);
 }
 
+.mobile-menu-toggle,
+.mobile-nav-panel {
+  display: none;
+}
+
 .auth-actions {
   display: flex;
   align-items: center;
@@ -429,6 +434,87 @@ h2 {
   .main-nav,
   .login-link {
     display: none;
+  }
+
+  .site-header {
+    position: relative;
+    z-index: 20;
+  }
+
+  .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--navy);
+    background: var(--surface);
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle span {
+    width: 100%;
+    height: 2px;
+    display: block;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .mobile-nav-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 18px;
+    right: 18px;
+    z-index: 30;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 18px 45px rgba(32, 52, 69, .18);
+  }
+
+  .mobile-nav-panel:not([hidden]) {
+    display: block;
+  }
+
+  .mobile-nav-list {
+    display: grid;
+    gap: 2px;
+  }
+
+  .mobile-nav-list a,
+  .mobile-nav-actions a {
+    display: block;
+    padding: 12px 13px;
+    border-radius: 9px;
+    color: var(--navy);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .mobile-nav-list a:hover,
+  .mobile-nav-actions a:hover {
+    background: var(--ice);
+  }
+
+  .mobile-nav-actions {
+    display: grid;
+    gap: 2px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-nav-actions a[hidden] {
+    display: none;
+  }
+
+  body.mobile-nav-open {
+    overflow: hidden;
   }
 
   .hero {
@@ -971,6 +1057,32 @@ textarea {
 
 .auth-status[data-type="error"] {
   color: #a64242;
+}
+
+.password-reset-panel {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.password-reset-panel h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+
+.password-reset-panel > p {
+  margin: 0 0 16px;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.password-reset-panel .primary-button:disabled,
+#forgotPasswordButton:disabled {
+  cursor: wait;
+  opacity: .65;
 }
 
 .primary-button:disabled {

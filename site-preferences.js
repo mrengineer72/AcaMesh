@@ -907,6 +907,83 @@ function ensureAiLink() {
   nav.append(link);
 }
 
+function ensureMobileNav() {
+  const header = document.querySelector(".site-header");
+  const nav = document.querySelector(".main-nav:not(.admin-private-nav)");
+  if (!header || !nav || header.querySelector(".mobile-menu-toggle")) return;
+
+  const toggle = document.createElement("button");
+  toggle.className = "mobile-menu-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "mobileNavPanel");
+  toggle.setAttribute("aria-label", "Open navigation");
+  toggle.innerHTML = "<span></span><span></span><span></span>";
+
+  const panel = document.createElement("div");
+  panel.className = "mobile-nav-panel";
+  panel.id = "mobileNavPanel";
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "Mobile navigation");
+
+  const mobileLinks = nav.cloneNode(true);
+  mobileLinks.className = "mobile-nav-list";
+  panel.append(mobileLinks);
+
+  const mobileActions = document.createElement("div");
+  mobileActions.className = "mobile-nav-actions";
+  panel.append(mobileActions);
+
+  const syncMobileActions = () => {
+    const source = document.querySelector(".auth-actions");
+    if (!source) return;
+    mobileActions.replaceChildren();
+    source.querySelectorAll(".login-link, .join-button, .welcome-user").forEach((link) => {
+      const copy = link.cloneNode(true);
+      copy.hidden = link.hidden;
+      mobileActions.append(copy);
+    });
+  };
+
+  const close = () => {
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+    document.body.classList.remove("mobile-nav-open");
+  };
+
+  const open = () => {
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close navigation");
+    document.body.classList.add("mobile-nav-open");
+  };
+
+  toggle.addEventListener("click", () => {
+    if (panel.hidden) open();
+    else close();
+  });
+
+  mobileLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
+  mobileActions.addEventListener("click", (event) => {
+    if (event.target.closest("a")) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
+  document.addEventListener("click", (event) => {
+    if (!panel.hidden && !header.contains(event.target)) close();
+  });
+
+  header.append(toggle, panel);
+  syncMobileActions();
+
+  const source = document.querySelector(".auth-actions");
+  if (source) {
+    new MutationObserver(syncMobileActions).observe(source, { attributes: true, childList: true, subtree: true });
+  }
+}
+
 function addPreferenceControls() {
   const existing = document.querySelector(".site-preference-tools");
   if (existing) return existing;
@@ -993,7 +1070,7 @@ function translatePage(language) {
     if (value) element.placeholder = value;
   });
 
-  document.querySelectorAll(".main-nav a, .footer-links a").forEach((link) => {
+  document.querySelectorAll(".main-nav a, .mobile-nav-list a, .footer-links a").forEach((link) => {
     const key = navKeyForHref(link.getAttribute("href"));
     if (key) link.textContent = textFor(key, language);
   });
@@ -1022,6 +1099,7 @@ const theme = getTheme();
 root.dataset.theme = theme;
 localStorage.removeItem("acamesh-language");
 ensureAiLink();
+ensureMobileNav();
 const tools = addPreferenceControls();
 
 tools.querySelector("#themeToggle")?.addEventListener("click", () => {

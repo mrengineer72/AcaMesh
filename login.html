@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log in — AcaMesh</title>
   <meta name="description" content="Log in to continue your academic research on AcaMesh.">
-  <link rel="canonical" href="https://mrengineer72.github.io/AcaMesh/login.html">
+  <link rel="canonical" href="https://acamesh.com/login.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Log in — AcaMesh">
   <meta property="og:description" content="Log in to continue your academic research on AcaMesh.">
-  <meta property="og:url" content="https://mrengineer72.github.io/AcaMesh/login.html">
+  <meta property="og:url" content="https://acamesh.com/login.html">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -32,12 +32,31 @@
       <label for="password">Password</label>
       <input id="password" type="password" placeholder="Your password" required>
 
+      <button type="button" id="forgotPasswordButton" class="text-button">
+        Forgot your password?
+      </button>
+
       <button type="submit" class="primary-button">
         Log in →
       </button>
 
       <p id="authStatus" class="auth-status" aria-live="polite" hidden></p>
     </form>
+
+    <section id="passwordResetPanel" class="password-reset-panel" hidden aria-labelledby="passwordResetTitle">
+      <h2 id="passwordResetTitle">Choose a new password</h2>
+      <p>Use at least 8 characters, then save your new password.</p>
+      <form id="passwordResetForm">
+        <label for="newPassword">New password</label>
+        <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+
+        <button type="submit" class="primary-button">Update password</button>
+        <p id="passwordResetStatus" class="auth-status" aria-live="polite" hidden></p>
+      </form>
+    </section>
 
     <p class="auth-footer">
       New to AcaMesh?
