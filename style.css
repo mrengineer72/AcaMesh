@@ -2085,6 +2085,10 @@ html[data-theme="dark"] .dark-button:hover {
 .ai-answer h2 {
   margin-top: 0;
   font-size: 24px;
+  font-family: var(--sans);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
 }
 
 .ai-answer-body {
