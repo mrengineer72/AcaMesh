@@ -457,18 +457,6 @@ window.AcaMeshI18n = {
   getLanguage
 };
 
-const languageOptions = [
-  ["en", "English"],
-  ["tr", "Türkçe"],
-  ["ar", "العربية"],
-  ["es", "Español"],
-  ["ko", "한국어"],
-  ["ja", "日本語"],
-  ["zh", "中文"],
-  ["fr", "Français"],
-  ["de", "Deutsch"]
-];
-
 // Static copy is translated locally so the site remains usable without a
 // translation service, API key or request that sends page content elsewhere.
 const contentTranslations = {
@@ -870,13 +858,11 @@ const navKeys = {
   "ai.html": "askAi"
 };
 
-const storageLanguage = "acamesh-language";
 const storageTheme = "acamesh-theme";
 const root = document.documentElement;
 
 function getLanguage() {
-  const saved = localStorage.getItem(storageLanguage);
-  return translations[saved] ? saved : "en";
+  return "en";
 }
 
 function getTheme() {
@@ -928,13 +914,6 @@ function addPreferenceControls() {
   const tools = document.createElement("div");
   tools.className = "site-preference-tools";
   tools.innerHTML = `
-    <label class="language-control">
-      <span class="sr-only" data-i18n="language">Language</span>
-      <select id="languageSelect" aria-label="Language">
-        ${languageOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
-      </select>
-    </label>
-    <button class="language-apply" id="languageApply" type="button" hidden>Apply</button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"></button>
   `;
 
@@ -994,6 +973,7 @@ function translateDocumentTitle(language) {
 }
 
 function translatePage(language) {
+  language = "en";
   const dictionary = translations[language] || translations.en;
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
@@ -1027,18 +1007,6 @@ function translatePage(language) {
 
   translateStaticContent(language);
 
-  const select = document.querySelector("#languageSelect");
-  if (select) {
-    select.value = language;
-    select.setAttribute("aria-label", textFor("language", language));
-  }
-
-  const applyButton = document.querySelector("#languageApply");
-  if (applyButton) {
-    applyButton.textContent = textFor("applyLanguage", language);
-    applyButton.title = textFor("applyLanguage", language);
-  }
-
   const theme = root.dataset.theme || getTheme();
   const toggle = document.querySelector("#themeToggle");
   if (toggle) {
@@ -1052,28 +1020,9 @@ function translatePage(language) {
 
 const theme = getTheme();
 root.dataset.theme = theme;
+localStorage.removeItem("acamesh-language");
 ensureAiLink();
 const tools = addPreferenceControls();
-let pendingLanguage = getLanguage();
-
-function updateLanguageApplyButton() {
-  const applyButton = tools.querySelector("#languageApply");
-  if (!applyButton) return;
-  applyButton.hidden = pendingLanguage === getLanguage();
-  applyButton.textContent = textFor("applyLanguage", pendingLanguage);
-  applyButton.title = textFor("applyLanguage", pendingLanguage);
-}
-
-tools.querySelector("#languageSelect")?.addEventListener("change", (event) => {
-  pendingLanguage = event.target.value;
-  updateLanguageApplyButton();
-});
-
-tools.querySelector("#languageApply")?.addEventListener("click", () => {
-  localStorage.setItem(storageLanguage, pendingLanguage);
-  translatePage(pendingLanguage);
-  updateLanguageApplyButton();
-});
 
 tools.querySelector("#themeToggle")?.addEventListener("click", () => {
   const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -1083,7 +1032,6 @@ tools.querySelector("#themeToggle")?.addEventListener("click", () => {
 });
 
 translatePage(getLanguage());
-updateLanguageApplyButton();
 
 const contentObserver = new MutationObserver(() => {
   translateStaticContent(getLanguage());
