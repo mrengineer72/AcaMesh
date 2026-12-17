@@ -1984,9 +1984,15 @@ html[data-theme="dark"] .workspace-card,
 html[data-theme="dark"] .support-card,
 html[data-theme="dark"] .admin-submission-card,
 html[data-theme="dark"] .donation-panel,
+html[data-theme="dark"] .donation-card,
 html[data-theme="dark"] .cookie-banner {
   border-color: var(--line);
   background: rgba(20, 38, 50, .9);
+}
+
+html[data-theme="dark"] .donation-card:hover {
+  background: #1a3341;
+  box-shadow: 0 15px 32px rgba(0, 0, 0, .2);
 }
 
 html[data-theme="dark"] input,
