@@ -2252,3 +2252,80 @@ html[data-theme="dark"] .dark-button:hover {
     max-width: none;
   }
 }
+
+/* Full-bleed page frame: keep the background and section borders edge-to-edge
+   while preserving a small, readable inset for the actual content. */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1 0 auto;
+}
+
+.site-header,
+.hero,
+.section,
+.join-section,
+.site-footer,
+.page-hero,
+.about-intro,
+.principles-section,
+.owner-section,
+.mission-section,
+.feed-intro,
+.feed-section,
+.collaborator-intro,
+.collaborator-section,
+.people-section,
+.workspace-intro,
+.workspace-features,
+.workspace-preview-section,
+.contact-section,
+.contact-note-section,
+.ai-shell {
+  width: 100%;
+  max-width: none;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.site-footer {
+  flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+  .site-header,
+  .hero,
+  .section,
+  .join-section,
+  .site-footer,
+  .page-hero,
+  .about-intro,
+  .principles-section,
+  .owner-section,
+  .mission-section,
+  .feed-intro,
+  .feed-section,
+  .collaborator-intro,
+  .collaborator-section,
+  .people-section,
+  .workspace-intro,
+  .workspace-features,
+  .workspace-preview-section,
+  .contact-section,
+  .contact-note-section,
+  .ai-shell {
+    width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
