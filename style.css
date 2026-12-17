@@ -82,6 +82,95 @@ a {
   display: none;
 }
 
+.mobile-menu-toggle {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--navy);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  width: 100%;
+  height: 2px;
+  display: block;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.mobile-nav-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 18px;
+  right: 18px;
+  z-index: 30;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 18px 45px rgba(32, 52, 69, .18);
+}
+
+.mobile-nav-panel:not([hidden]) {
+  display: block;
+}
+
+.mobile-nav-list {
+  display: grid;
+  gap: 2px;
+}
+
+.mobile-nav-list a,
+.mobile-nav-actions a {
+  display: block;
+  padding: 12px 13px;
+  border-radius: 9px;
+  color: var(--navy);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.mobile-nav-list a:hover,
+.mobile-nav-actions a:hover {
+  background: var(--ice);
+}
+
+.mobile-nav-actions {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.mobile-nav-actions a[hidden] {
+  display: none;
+}
+
+/* Browser zoom reduces the CSS viewport, so the desktop header becomes
+   touch-friendly before the page content has to collapse. */
+@media (max-width: 1280px) {
+  .site-header {
+    position: relative;
+    z-index: 20;
+  }
+
+  .main-nav,
+  .login-link {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+}
+
 .auth-actions {
   display: flex;
   align-items: center;
