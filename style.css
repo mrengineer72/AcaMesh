@@ -2166,3 +2166,89 @@ html[data-theme="dark"] .dark-button:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep the desktop composition readable when the browser is zoomed out. */
+@media (min-width: 1800px) {
+  .site-header,
+  .hero,
+  .section,
+  .join-section,
+  .site-footer,
+  .page-hero,
+  .about-intro,
+  .principles-section,
+  .owner-section,
+  .mission-section,
+  .feed-intro,
+  .feed-section,
+  .collaborator-intro,
+  .collaborator-section,
+  .people-section,
+  .workspace-intro,
+  .workspace-features,
+  .workspace-preview-section,
+  .contact-section,
+  .contact-note-section {
+    width: min(1600px, calc(100% - 64px));
+  }
+
+  .ai-shell {
+    width: min(1400px, calc(100% - 64px));
+  }
+}
+
+@media (min-width: 2600px) {
+  .site-header,
+  .hero,
+  .section,
+  .join-section,
+  .site-footer,
+  .page-hero,
+  .about-intro,
+  .principles-section,
+  .owner-section,
+  .mission-section,
+  .feed-intro,
+  .feed-section,
+  .collaborator-intro,
+  .collaborator-section,
+  .people-section,
+  .workspace-intro,
+  .workspace-features,
+  .workspace-preview-section,
+  .contact-section,
+  .contact-note-section {
+    width: min(2200px, calc(100% - 64px));
+  }
+
+  .ai-shell {
+    width: min(1800px, calc(100% - 64px));
+  }
+}
+
+@media (min-width: 4200px) {
+  .site-header,
+  .hero,
+  .section,
+  .join-section,
+  .site-footer,
+  .page-hero,
+  .about-intro,
+  .principles-section,
+  .owner-section,
+  .mission-section,
+  .feed-intro,
+  .feed-section,
+  .collaborator-intro,
+  .collaborator-section,
+  .people-section,
+  .workspace-intro,
+  .workspace-features,
+  .workspace-preview-section,
+  .contact-section,
+  .contact-note-section,
+  .ai-shell {
+    width: calc(100% - 64px);
+    max-width: none;
+  }
+}
