@@ -5,6 +5,7 @@ const status = document.querySelector("#authStatus");
 const isSignup = document.body.classList.contains("signup-page");
 const inviteToken = new URLSearchParams(window.location.search).get("invite");
 const resetRequested = new URLSearchParams(window.location.search).get("reset") === "1";
+const productionOrigin = "https://acamesh.com";
 const i18n = window.AcaMeshI18n;
 const text = (key, fallback) => i18n?.t(key, fallback) || fallback;
 
@@ -55,7 +56,7 @@ form?.addEventListener("submit", async (event) => {
             gender,
             marital_status: maritalStatus
           },
-          emailRedirectTo: `${window.location.origin}/login.html${inviteToken ? `?invite=${encodeURIComponent(inviteToken)}` : ""}`
+          emailRedirectTo: `${productionOrigin}/login.html${inviteToken ? `?invite=${encodeURIComponent(inviteToken)}` : ""}`
         }
       });
       if (error) throw error;
@@ -90,7 +91,7 @@ document.querySelector("#forgotPasswordButton")?.addEventListener("click", async
 
   try {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/login.html?reset=1`
+      redirectTo: `${productionOrigin}/login.html?reset=1`
     });
     if (error) throw error;
     showStatus("If an account uses this email, a password reset link is on its way.", "success");
