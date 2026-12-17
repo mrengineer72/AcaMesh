@@ -1997,6 +1997,18 @@ html[data-theme="dark"] textarea {
   background: #172d3a;
 }
 
+html[data-theme="dark"] .ai-form,
+html[data-theme="dark"] .ai-answer {
+  border-color: var(--line);
+  color: var(--navy);
+  background: rgba(20, 38, 50, .9);
+}
+
+html[data-theme="dark"] .ai-form textarea {
+  color: var(--navy);
+  background: #172d3a;
+}
+
 html[data-theme="dark"] .dark-button {
   color: var(--mist);
   background: var(--accent);
