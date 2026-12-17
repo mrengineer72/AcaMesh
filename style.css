@@ -1985,6 +1985,14 @@ html[data-theme="dark"] .support-card,
 html[data-theme="dark"] .admin-submission-card,
 html[data-theme="dark"] .donation-panel,
 html[data-theme="dark"] .donation-card,
+html[data-theme="dark"] .source-trail-item,
+html[data-theme="dark"] .workspace-tool,
+html[data-theme="dark"] .workspace-list-card,
+html[data-theme="dark"] .matrix-controls,
+html[data-theme="dark"] .matrix-status-card,
+html[data-theme="dark"] .matrix-table-wrap,
+html[data-theme="dark"] .matrix-empty,
+html[data-theme="dark"] .tool-chip,
 html[data-theme="dark"] .cookie-banner {
   border-color: var(--line);
   background: rgba(20, 38, 50, .9);
@@ -1993,6 +2001,24 @@ html[data-theme="dark"] .cookie-banner {
 html[data-theme="dark"] .donation-card:hover {
   background: #1a3341;
   box-shadow: 0 15px 32px rgba(0, 0, 0, .2);
+}
+
+html[data-theme="dark"] .library-status {
+  color: var(--accent-dark);
+  background: #1d3948;
+}
+
+html[data-theme="dark"] .matrix-progress-bar {
+  background: #294653;
+}
+
+html[data-theme="dark"] .literature-matrix th {
+  background: #1d3948;
+}
+
+html[data-theme="dark"] .support-progress {
+  color: #f3d18e;
+  background: #4a3b22;
 }
 
 html[data-theme="dark"] input,
