@@ -23,9 +23,10 @@ const contextInput = document.querySelector("#aiContext");
 const providerInput = document.querySelector("#aiProvider");
 const submitButton = form?.querySelector("[type=submit]");
 const status = document.querySelector("#aiStatus");
-const i18n = window.AcaMeshI18n;
 
 function text(key, fallback, values) {
+  // Read at call time: site-preferences.js loads after this script.
+  const i18n = window.AcaMeshI18n;
   if (values && i18n?.format) return i18n.format(key, fallback, values);
   return i18n?.t(key, fallback) || fallback;
 }
@@ -35,6 +36,21 @@ function setStatus(message, type = "success") {
   status.hidden = false;
   status.dataset.type = type;
   status.textContent = message;
+}
+
+// window.open() always returns null with "noopener", which looks the same as a
+// blocked pop-up. Open a blank tab first, cut its opener, then navigate without
+// sending a referrer.
+function openProvider(url) {
+  const providerWindow = window.open("", "_blank");
+  if (!providerWindow) return false;
+  providerWindow.opener = null;
+  const link = providerWindow.document.createElement("a");
+  link.href = url;
+  link.rel = "noreferrer";
+  providerWindow.document.body.append(link);
+  link.click();
+  return true;
 }
 
 async function copyPrompt(prompt) {
@@ -73,14 +89,16 @@ form?.addEventListener("submit", async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = text("preparing", "Preparing…");
   status.hidden = true;
-  const providerWindow = window.open(provider.url, "_blank", "noopener,noreferrer");
 
   try {
-    const copied = await copyPrompt(prompt);
-    if (!providerWindow) {
+    // Start copying before the new tab takes focus from this page.
+    const copying = copyPrompt(prompt);
+    copying.catch(() => {});
+    if (!openProvider(provider.url)) {
       setStatus(text("popupBlocked", "The AI site could not open. Allow pop-ups for AcaMesh and try again."), "error");
       return;
     }
+    const copied = await copying;
     setStatus(
       copied
         ? text("aiOpenedCopied", "{provider} opened. Your prepared prompt is copied; paste it into the chat.", { provider: provider.name })
