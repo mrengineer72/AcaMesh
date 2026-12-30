@@ -3,17 +3,26 @@ import { supabase } from "./supabase-client.js";
 const list = document.querySelector("#workspaceList");
 const empty = document.querySelector("#workspaceEmpty");
 
+function escapeHtml(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 function render(workspaces) {
   list.innerHTML = workspaces.map((workspace) => `
     <article class="workspace-list-card">
       <div>
         <span class="workspace-status">${workspace.visibility === "shared" ? "SHARED WORKSPACE" : "PRIVATE WORKSPACE"}</span>
-        <h3>${workspace.name}</h3>
-        <p>${workspace.research_question || workspace.question || "No research question added yet."}</p>
+        <h3>${escapeHtml(workspace.name)}</h3>
+        <p>${escapeHtml(workspace.research_question || workspace.question || "No research question added yet.")}</p>
       </div>
       <div class="workspace-card-actions">
         <a class="workspace-button" href="workspaces.html?workspace=${encodeURIComponent(workspace.id)}">Open workspace →</a>
-        <button class="delete-workspace" type="button" data-workspace-id="${workspace.id}">Delete</button>
+        <button class="delete-workspace" type="button" data-workspace-id="${escapeHtml(workspace.id)}">Delete</button>
       </div>
     </article>
   `).join("");

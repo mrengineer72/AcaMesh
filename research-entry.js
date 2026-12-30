@@ -33,6 +33,15 @@ const entries = {
   }
 };
 
+function escapeHtml(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 const item = new URLSearchParams(window.location.search).get("item");
 const savedItems = JSON.parse(localStorage.getItem("acamesh-library") || "[]");
 const savedItem = savedItems.find((saved) => saved.id === item);
@@ -54,7 +63,7 @@ trail.innerHTML = `
   <p class="section-label">SOURCE TRAIL</p>
   <div class="source-trail-item">
     <strong>${savedItem?.id?.startsWith("10.") ? "DOI source" : "Source collection"}</strong>
-    <span>${savedItem?.id?.startsWith("10.") ? savedItem.id : "Add DOI records, notes and open-access links to continue this path."}</span>
+    <span>${savedItem?.id?.startsWith("10.") ? escapeHtml(savedItem.id) : "Add DOI records, notes and open-access links to continue this path."}</span>
     <a href="${sourceHref}" ${savedItem?.id?.startsWith("10.") ? 'target="_blank" rel="noreferrer"' : ""}>
       ${savedItem?.id?.startsWith("10.") ? "Open DOI record ↗" : "Search a DOI →"}
     </a>

@@ -54,7 +54,13 @@ drop policy if exists "workspace owners can manage invites" on public.workspace_
 create policy "workspace owners can manage invites"
 on public.workspace_invites for all to authenticated
 using (inviter_id = auth.uid())
-with check (inviter_id = auth.uid());
+with check (
+  inviter_id = auth.uid()
+  and exists (
+    select 1 from public.workspaces w
+    where w.id = workspace_invites.workspace_id and w.owner_id = auth.uid()
+  )
+);
 
 drop policy if exists "invitees can read their own invites" on public.workspace_invites;
 create policy "invitees can read their own invites"
@@ -75,11 +81,13 @@ as $$
 declare
   invite_row public.workspace_invites;
 begin
-  select * into invite_row
-  from public.workspace_invites
-  where token = invite_token
-    and status = 'pending'
-    and lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''));
+  -- Only honour invites that were created by the workspace owner.
+  select i.* into invite_row
+  from public.workspace_invites i
+  join public.workspaces w on w.id = i.workspace_id and w.owner_id = i.inviter_id
+  where i.token = invite_token
+    and i.status = 'pending'
+    and lower(i.email) = lower(coalesce(auth.jwt() ->> 'email', ''));
 
   if invite_row.id is null then
     raise exception 'Invite not found or email does not match';
@@ -154,7 +162,13 @@ using (public.is_site_admin());
 drop policy if exists "authenticated users can submit research" on public.research_submissions;
 create policy "authenticated users can submit research"
 on public.research_submissions for insert to authenticated
-with check (submitted_by = auth.uid());
+with check (
+  submitted_by = auth.uid()
+  and status = 'pending'
+  and reviewer_note is null
+  and reviewed_by is null
+  and reviewed_at is null
+);
 
 drop policy if exists "submitters can read their submissions" on public.research_submissions;
 create policy "submitters can read their submissions"

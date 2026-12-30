@@ -7,6 +7,15 @@ const inviteLink = document.querySelector("#inviteLink");
 const collaboratorDirectory = document.querySelector("#collaboratorDirectory");
 const collaboratorEmpty = document.querySelector("#collaboratorEmpty");
 
+function escapeHtml(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 function showStatus(message, type = "info") {
   status.textContent = message;
   status.dataset.type = type;
@@ -21,6 +30,7 @@ if (userData.user) {
   const { data } = await supabase
     .from("workspaces")
     .select("id,name")
+    .eq("owner_id", userData.user.id)
     .order("created_at", { ascending: false });
   workspaces = data || [];
 
@@ -45,9 +55,9 @@ function renderDirectory() {
   if (!collaboratorDirectory) return;
   collaboratorDirectory.innerHTML = invitedPeople.map((person) => `
     <article class="profile-row">
-      <div class="profile-avatar avatar-blue">${person.email.slice(0, 2).toUpperCase()}</div>
+      <div class="profile-avatar avatar-blue">${escapeHtml(person.email.slice(0, 2).toUpperCase())}</div>
       <div class="profile-info">
-        <h3>${person.email}</h3>
+        <h3>${escapeHtml(person.email)}</h3>
         <p>Workspace collaborator</p>
         <span>${person.status === "accepted" ? "Member" : "Invitation pending"}</span>
       </div>
