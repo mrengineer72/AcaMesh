@@ -1005,6 +1005,14 @@ function addPreferenceControls() {
   return tools;
 }
 
+// Remembers, per element, the source content and what this script last left in
+// place. If the current content differs from `applied`, another script changed
+// it (a status message, a button label…), so it becomes the new source instead
+// of being reverted.
+const staticContentCache = new WeakMap();
+const placeholderCache = new WeakMap();
+let titleCache = null;
+
 function translateStaticContent(language) {
   const elements = document.querySelectorAll("h1, h2, h3, p, a, button, label, small, strong, span, option");
 
@@ -1013,40 +1021,42 @@ function translateStaticContent(language) {
       element.matches("[data-i18n], .logo, .site-preference-tools, .site-preference-tools *, .zoom-warning, .zoom-warning *, .welcome-user, .active-dot, .card-index, .owner-mark")
     ) return;
 
-    const originalText = element.dataset.i18nOriginalText || elementTextForTranslation(element);
-    if (!originalText) return;
-    if (!element.dataset.i18nOriginalText) {
-      element.dataset.i18nOriginalText = originalText;
-      element.dataset.i18nOriginalHtml = element.innerHTML;
+    const currentHtml = element.innerHTML;
+    let entry = staticContentCache.get(element);
+    if (!entry || entry.applied !== currentHtml) {
+      entry = { text: elementTextForTranslation(element), html: currentHtml, applied: currentHtml };
+      staticContentCache.set(element, entry);
     }
+    if (!entry.text) return;
 
-    if (language === "en") {
-      if (element.innerHTML !== element.dataset.i18nOriginalHtml) {
-        element.innerHTML = element.dataset.i18nOriginalHtml;
-      }
-      return;
-    }
-
-    const localized = contentTranslations[originalText]?.[language];
-    if (!localized || localized === originalText) return;
-    if (element.innerHTML !== localized) element.innerHTML = localized;
+    const localized = language === "en" ? entry.html : contentTranslations[entry.text]?.[language] || entry.html;
+    if (localized === entry.applied) return;
+    element.innerHTML = localized;
+    entry.applied = element.innerHTML;
   });
 
   document.querySelectorAll("[placeholder]").forEach((element) => {
-    const originalPlaceholder = element.dataset.i18nOriginalPlaceholder || element.getAttribute("placeholder");
-    if (!originalPlaceholder) return;
-    if (!element.dataset.i18nOriginalPlaceholder) element.dataset.i18nOriginalPlaceholder = originalPlaceholder;
-    const localized = language === "en" ? originalPlaceholder : contentTranslations[originalPlaceholder]?.[language];
-    if (localized) element.setAttribute("placeholder", localized);
+    const current = element.getAttribute("placeholder");
+    if (!current) return;
+    let entry = placeholderCache.get(element);
+    if (!entry || entry.applied !== current) {
+      entry = { source: current, applied: current };
+      placeholderCache.set(element, entry);
+    }
+    const localized = language === "en" ? entry.source : contentTranslations[entry.source]?.[language] || entry.source;
+    if (localized === entry.applied) return;
+    element.setAttribute("placeholder", localized);
+    entry.applied = localized;
   });
 }
 
 function translateDocumentTitle(language) {
-  const originalTitle = document.documentElement.dataset.i18nOriginalTitle || document.title;
-  if (!document.documentElement.dataset.i18nOriginalTitle) {
-    document.documentElement.dataset.i18nOriginalTitle = originalTitle;
+  if (!titleCache || titleCache.applied !== document.title) {
+    titleCache = { source: document.title, applied: document.title };
   }
-  document.title = language === "en" ? originalTitle : pageTitleTranslations[originalTitle]?.[language] || originalTitle;
+  const { source } = titleCache;
+  document.title = language === "en" ? source : pageTitleTranslations[source]?.[language] || source;
+  titleCache.applied = document.title;
 }
 
 function translatePage(language) {
